@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Future Vision | 3D Experience</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="assets/css/main.css">
+    <link rel="stylesheet" href="assets/css/components.css">
+    <link rel="stylesheet" href="assets/css/animations.css">
+
+    <!-- Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.9.1/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.9.1/ScrollTrigger.min.js"></script>
+</head>
+<body>
+    <div id="custom-cursor"></div>
+    <div id="cursor-glow"></div>
+
+    <nav id="navbar">
+        <div class="container">
+            <a href="#" class="logo">FUTURE<span>VISION</span></a>
+            <ul class="nav-links">
+                <li><a href="#hero">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="mobile-menu-btn">
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <section id="hero">
+            <canvas id="hero-canvas"></canvas>
+            <div class="hero-content container">
+                <h1 class="reveal-text">BUILT FOR THE FUTURE</h1>
+                <p class="reveal-text-sub">Pushing the boundaries of digital experiences with cutting-edge 3D technology and immersive design.</p>
+                <div class="hero-btns">
+                    <a href="#projects" class="btn btn-primary">Explore Work</a>
+                    <a href="#contact" class="btn btn-secondary">Get in Touch</a>
+                </div>
+            </div>
+            <div class="scroll-indicator">
+                <div class="mouse"></div>
+            </div>
+        </section>
+
+        <section id="about">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="gradient-text">Who We Are</h2>
+                    <p>We blend art and technology to create memorable digital journeys.</p>
+                </div>
+                <div class="about-grid">
+                    <div class="glass-card about-card">
+                        <div class="card-icon">⚡</div>
+                        <h3>Innovation</h3>
+                        <p>Constantly exploring new technologies to stay ahead of the curve and deliver unique solutions.</p>
+                    </div>
+                    <div class="glass-card about-card">
+                        <div class="card-icon">🎨</div>
+                        <h3>Design</h3>
+                        <p>Meticulous attention to detail and aesthetic excellence in every pixel we craft.</p>
+                    </div>
+                    <div class="glass-card about-card">
+                        <div class="card-icon">🚀</div>
+                        <h3>Performance</h3>
+                        <p>Optimized experiences that run smoothly across all devices and platforms.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="projects">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="gradient-text">Our Work</h2>
+                    <p>A showcase of our latest 3D projects and digital experiments.</p>
+                </div>
+                <div class="projects-grid">
+                    <!-- Project Item 1 -->
+                    <div class="project-card">
+                        <div class="project-image" style="background: linear-gradient(45deg, #7c3aed, #06b6d4);"></div>
+                        <div class="project-overlay">
+                            <h3>Nebula Core</h3>
+                            <p>3D Visualization</p>
+                            <a href="#" class="btn-sm">View Project</a>
+                        </div>
+                    </div>
+                    <!-- Project Item 2 -->
+                    <div class="project-card">
+                        <div class="project-image" style="background: linear-gradient(45deg, #06b6d4, #ec4899);"></div>
+                        <div class="project-overlay">
+                            <h3>Cyber Sphere</h3>
+                            <p>Interactive Experience</p>
+                            <a href="#" class="btn-sm">View Project</a>
+                        </div>
+                    </div>
+                    <!-- Project Item 3 -->
+                    <div class="project-card">
+                        <div class="project-image" style="background: linear-gradient(45deg, #ec4899, #7c3aed);"></div>
+                        <div class="project-overlay">
+                            <h3>Synth Wave</h3>
+                            <p>Audio Visualizer</p>
+                            <a href="#" class="btn-sm">View Project</a>
+                        </div>
+                    </div>
+                    <!-- Project Item 4 -->
+                    <div class="project-card">
+                        <div class="project-image" style="background: linear-gradient(45deg, #7c3aed, #ec4899);"></div>
+                        <div class="project-overlay">
+                            <h3>Quantum Flux</h3>
+                            <p>Particle System</p>
+                            <a href="#" class="btn-sm">View Project</a>
+                        </div>
+                    </div>
+                    <!-- Project Item 5 -->
+                    <div class="project-card">
+                        <div class="project-image" style="background: linear-gradient(45deg, #06b6d4, #7c3aed);"></div>
+                        <div class="project-overlay">
+                            <h3>Aether UI</h3>
+                            <p>Design System</p>
+                            <a href="#" class="btn-sm">View Project</a>
+                        </div>
+                    </div>
+                    <!-- Project Item 6 -->
+                    <div class="project-card">
+                        <div class="project-image" style="background: linear-gradient(45deg, #ec4899, #06b6d4);"></div>
+                        <div class="project-overlay">
+                            <h3>Void Realm</h3>
+                            <p>Virtual Reality</p>
+                            <a href="#" class="btn-sm">View Project</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact">
+            <div class="container">
+                <div class="contact-container glass-card">
+                    <div class="section-header">
+                        <h2 class="gradient-text">Let's Talk</h2>
+                        <p>Have a project in mind? Let's build something amazing together.</p>
+                    </div>
+                    <form id="contact-form">
+                        <div class="form-group">
+                            <input type="text" id="name" name="name" placeholder="Your Name" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" id="email" name="email" placeholder="Your Email" required>
+                        </div>
+                        <div class="form-group">
+                            <textarea id="message" name="message" placeholder="Your Message" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <a href="#" class="logo">FUTURE<span>VISION</span></a>
+                </div>
+                <div class="social-links">
+                    <a href="#">TW</a>
+                    <a href="#">IG</a>
+                    <a href="#">LI</a>
+                    <a href="#">BE</a>
+                </div>
+                <p class="copyright">&copy; 2023 Future Vision. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="assets/js/scene.js"></script>
+    <script src="assets/js/animations.js"></script>
+    <script src="assets/js/cursor.js"></script>
+    <script src="assets/js/main.js"></script>
+</body>
+</html>
