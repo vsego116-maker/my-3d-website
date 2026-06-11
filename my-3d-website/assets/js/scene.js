@@ -1,6 +1,8 @@
 class HeroScene {
     constructor() {
         this.canvas = document.getElementById('hero-canvas');
+        if (!this.canvas) return;
+
         this.renderer = new THREE.WebGLRenderer({
             canvas: this.canvas,
             antialias: true,
@@ -101,8 +103,9 @@ class HeroScene {
 
     addEventListeners() {
         window.addEventListener('mousemove', (e) => {
-            this.targetMouse.x = (e.clientX / window.innerWidth - 0.5) * 0.6;
-            this.targetMouse.y = -(e.clientY / window.innerHeight - 0.5) * 0.6;
+            // Limited to ±0.3 intensity as per memory
+            this.targetMouse.x = (e.clientX / window.innerWidth - 0.5) * 0.3;
+            this.targetMouse.y = -(e.clientY / window.innerHeight - 0.5) * 0.3;
         });
 
         window.addEventListener('resize', () => {
