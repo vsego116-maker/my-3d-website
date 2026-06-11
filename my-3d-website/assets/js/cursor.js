@@ -5,7 +5,7 @@ class CustomCursor {
         this.pos = { x: -100, y: -100 };
         this.cursorPos = { x: -100, y: -100 };
         this.glowPos = { x: -100, y: -100 };
-        this.speed = 0.1;
+        this.speed = 0.1; // 0.1s lag
         this.visible = false;
 
         this.init();
@@ -22,6 +22,7 @@ class CustomCursor {
             this.pos.y = e.clientY;
         });
 
+        // Add hover effect for interactable elements
         const interactables = document.querySelectorAll('a, button, .project-card, input, textarea');
 
         interactables.forEach(el => {
@@ -41,12 +42,18 @@ class CustomCursor {
         this.cursorPos.x += (this.pos.x - this.cursorPos.x) * this.speed;
         this.cursorPos.y += (this.pos.y - this.cursorPos.y) * this.speed;
 
+        // Glow follows with slightly different speed for effect
         this.glowPos.x += (this.pos.x - this.glowPos.x) * 0.05;
         this.glowPos.y += (this.pos.y - this.glowPos.y) * 0.05;
 
-        this.cursor.style.transform = `translate3d(${this.cursorPos.x}px, ${this.cursorPos.y}px, 0)`;
-        this.glow.style.left = `${this.glowPos.x}px`;
-        this.glow.style.top = `${this.glowPos.y}px`;
+        if (this.cursor) {
+            this.cursor.style.transform = `translate3d(${this.cursorPos.x - 10}px, ${this.cursorPos.y - 10}px, 0)`;
+        }
+
+        if (this.glow) {
+            this.glow.style.left = `${this.glowPos.x}px`;
+            this.glow.style.top = `${this.glowPos.y}px`;
+        }
 
         requestAnimationFrame(this.animate.bind(this));
     }

@@ -39,8 +39,9 @@
     mix-blend-mode: difference;
 }
 
-/* Scroll Animations placeholders */
+/* Reveal Text Helper */
 .reveal-text {
+    display: block;
     overflow: hidden;
 }
 
@@ -50,4 +51,8 @@
 #contact .contact-container {
     opacity: 0;
     transform: translateY(40px);
+}
+
+#projects .project-card {
+    transform: scale(0.8);
 }
