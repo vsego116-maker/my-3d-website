@@ -8,7 +8,7 @@
     --glass-bg: rgba(255, 255, 255, 0.05);
     --glass-border: rgba(255, 255, 255, 0.1);
     --container-width: 1200px;
-    --transition: all 0.3s ease;
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 * {
@@ -19,6 +19,7 @@
 
 html {
     scroll-behavior: smooth;
+    background-color: var(--bg-color);
 }
 
 body {
@@ -27,13 +28,16 @@ body {
     font-family: 'Space Grotesk', sans-serif;
     overflow-x: hidden;
     line-height: 1.6;
-    cursor: none; /* Hide default cursor */
+    cursor: none; /* Required for custom cursor */
+}
+
+a, button, input, textarea {
+    cursor: none; /* Required for custom cursor */
 }
 
 a {
     text-decoration: none;
     color: inherit;
-    cursor: none;
 }
 
 ul {
@@ -47,28 +51,32 @@ ul {
 }
 
 section {
-    padding: 100px 0;
+    padding: 120px 0;
     min-height: 100vh;
     display: flex;
     align-items: center;
     position: relative;
+    width: 100%;
 }
 
 .gradient-text {
     background: linear-gradient(135deg, var(--purple), var(--cyan), var(--pink));
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
+    background-clip: text;
     display: inline-block;
 }
 
 .section-header {
     text-align: center;
-    margin-bottom: 60px;
+    margin-bottom: 80px;
 }
 
 .section-header h2 {
-    font-size: 3rem;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 700;
     margin-bottom: 20px;
+    letter-spacing: -1px;
 }
 
 .section-header p {
@@ -92,7 +100,8 @@ section {
 #navbar.scrolled {
     padding: 15px 0;
     background: rgba(10, 10, 15, 0.8);
-    backdrop-filter: blur(10px);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
     border-bottom: 1px solid var(--glass-border);
 }
 
@@ -121,6 +130,7 @@ section {
     font-weight: 500;
     transition: var(--transition);
     position: relative;
+    font-size: 1rem;
 }
 
 .nav-links a:hover {
@@ -129,36 +139,41 @@ section {
 
 /* Footer */
 footer {
-    padding: 60px 0;
+    padding: 80px 0;
     border-top: 1px solid var(--glass-border);
+    background: rgba(255, 255, 255, 0.02);
 }
 
 .footer-content {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 30px;
+    gap: 40px;
 }
 
 .social-links {
     display: flex;
-    gap: 20px;
+    gap: 25px;
 }
 
 .social-links a {
-    width: 40px;
-    height: 40px;
+    width: 45px;
+    height: 45px;
     border-radius: 50%;
     border: 1px solid var(--glass-border);
     display: flex;
     align-items: center;
     justify-content: center;
     transition: var(--transition);
+    font-size: 0.8rem;
+    font-weight: 600;
 }
 
 .social-links a:hover {
     background: var(--purple);
     border-color: var(--purple);
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(124, 58, 237, 0.3);
 }
 
 .copyright {
@@ -166,12 +181,17 @@ footer {
     font-size: 0.9rem;
 }
 
+/* Responsive */
 @media (max-width: 768px) {
     .nav-links {
         display: none;
     }
 
-    .section-header h2 {
-        font-size: 2.2rem;
+    section {
+        padding: 80px 0;
+    }
+
+    .section-header {
+        margin-bottom: 40px;
     }
 }
