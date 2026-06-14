@@ -1,251 +1,123 @@
+/* Glassmorphism Card */
 .glass-card {
     background: var(--glass-bg);
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
     border: 1px solid var(--glass-border);
     border-radius: 20px;
-    padding: 40px;
-    transition: var(--transition);
+    padding: 3rem;
+    transition: transform 0.3s ease, border-color 0.3s ease;
 }
 
 .glass-card:hover {
+    transform: translateY(-10px);
     border-color: rgba(255, 255, 255, 0.2);
-    transform: translateY(-5px);
+}
+
+/* Gradient Text */
+.gradient-text {
+    background: linear-gradient(135deg, var(--primary), var(--secondary), var(--accent));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
 }
 
 /* Buttons */
 .btn {
     display: inline-block;
-    padding: 14px 32px;
+    padding: 1rem 2.5rem;
     border-radius: 50px;
     font-weight: 600;
-    transition: var(--transition);
     text-transform: uppercase;
     letter-spacing: 1px;
     font-size: 0.9rem;
+    transition: all 0.3s ease;
+    border: none;
 }
 
 .btn-primary {
-    background: linear-gradient(135deg, var(--purple), var(--cyan));
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
     color: white;
+    box-shadow: 0 10px 20px rgba(124, 58, 237, 0.2);
 }
 
 .btn-primary:hover {
-    box-shadow: 0 10px 20px rgba(124, 58, 237, 0.3);
-    transform: scale(1.05);
+    transform: translateY(-3px);
+    box-shadow: 0 15px 30px rgba(124, 58, 237, 0.4);
 }
 
-.btn-secondary {
-    background: transparent;
-    border: 1px solid var(--glass-border);
-    color: white;
+/* Forms */
+.form-group {
+    margin-bottom: 1.5rem;
+    text-align: left;
 }
 
-.btn-secondary:hover {
-    background: var(--glass-bg);
-    border-color: white;
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+    color: var(--text-muted);
 }
 
-.btn-sm {
-    display: inline-block;
-    padding: 8px 20px;
-    background: white;
-    color: var(--bg-color);
-    border-radius: 50px;
-    font-size: 0.8rem;
-    font-weight: 600;
-}
-
-/* Hero Section */
-#hero {
-    overflow: hidden;
-    justify-content: center;
-    text-align: center;
-}
-
-#hero-canvas {
-    position: absolute;
-    top: 0;
-    left: 0;
+input, textarea {
     width: 100%;
-    height: 100%;
-    z-index: -1;
+    padding: 1rem;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--glass-border);
+    border-radius: 10px;
+    color: white;
+    font-family: inherit;
+    transition: border-color 0.3s ease;
 }
 
-.hero-content h1 {
-    font-size: 5.5rem;
-    font-weight: 800;
-    line-height: 1.1;
-    margin-bottom: 25px;
-    letter-spacing: -2px;
-}
-
-.hero-content p {
-    font-size: 1.4rem;
-    color: var(--text-dim);
-    max-width: 700px;
-    margin: 0 auto 40px;
-}
-
-.hero-btns {
-    display: flex;
-    gap: 20px;
-    justify-content: center;
-}
-
-.scroll-indicator {
-    position: absolute;
-    bottom: 30px;
-    left: 50%;
-    transform: translateX(-50%);
-}
-
-.mouse {
-    width: 26px;
-    height: 42px;
-    border: 2px solid var(--text-dim);
-    border-radius: 20px;
-    position: relative;
-}
-
-.mouse::after {
-    content: '';
-    width: 4px;
-    height: 8px;
-    background: white;
-    position: absolute;
-    top: 8px;
-    left: 50%;
-    transform: translateX(-50%);
-    border-radius: 2px;
-    animation: scrollWheel 2s infinite;
+input:focus, textarea:focus {
+    outline: none;
+    border-color: var(--secondary);
 }
 
 /* About Grid */
 .about-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 30px;
-}
-
-.about-card {
-    text-align: center;
+    gap: 2rem;
+    margin-top: 4rem;
 }
 
 .card-icon {
     font-size: 3rem;
-    margin-bottom: 20px;
-}
-
-.about-card h3 {
-    font-size: 1.5rem;
-    margin-bottom: 15px;
+    margin-bottom: 1.5rem;
 }
 
 /* Projects Grid */
 .projects-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-    gap: 30px;
+    gap: 2rem;
+    margin-top: 4rem;
 }
 
-.project-card {
-    position: relative;
-    height: 300px;
-    border-radius: 20px;
-    overflow: hidden;
+/* Custom Cursor */
+.cursor {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background-color: var(--secondary);
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    mix-blend-mode: difference;
+    transition: transform 0.1s ease;
+    box-shadow: 0 0 20px var(--secondary);
 }
 
-.project-image {
-    width: 100%;
-    height: 100%;
-    transition: transform 0.5s ease;
+.cursor.hover {
+    transform: scale(3);
 }
 
-.project-overlay {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(10, 10, 15, 0.8);
-    backdrop-filter: blur(5px);
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    opacity: 0;
-    transition: var(--transition);
-    padding: 30px;
+/* Section Title */
+.section-title {
+    font-size: 3rem;
+    font-weight: 700;
     text-align: center;
-}
-
-.project-card:hover .project-overlay {
-    opacity: 1;
-}
-
-.project-card:hover .project-image {
-    transform: scale(1.1);
-}
-
-.project-overlay h3 {
-    font-size: 1.8rem;
-    margin-bottom: 10px;
-}
-
-.project-overlay p {
-    color: var(--cyan);
-    margin-bottom: 20px;
-}
-
-/* Contact Form */
-.contact-container {
-    max-width: 800px;
-    margin: 0 auto;
-}
-
-#contact-form {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-}
-
-.form-group input,
-.form-group textarea {
-    width: 100%;
-    padding: 15px 20px;
-    background: rgba(255, 255, 255, 0.03);
-    border: 1px solid var(--glass-border);
-    border-radius: 10px;
-    color: white;
-    font-family: inherit;
-    font-size: 1rem;
-    outline: none;
-    transition: var(--transition);
-}
-
-.form-group input:focus,
-.form-group textarea:focus {
-    border-color: var(--cyan);
-    background: rgba(255, 255, 255, 0.05);
-}
-
-.form-group textarea {
-    height: 150px;
-    resize: none;
-}
-
-/* Responsive adjustments */
-@media (max-width: 768px) {
-    .hero-content h1 {
-        font-size: 3.2rem;
-    }
-
-    .projects-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .hero-btns {
-        flex-direction: column;
-    }
+    margin-bottom: 1rem;
 }

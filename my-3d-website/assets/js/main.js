@@ -1,33 +1,29 @@
 document.addEventListener('DOMContentLoaded', () => {
-    // Initialize 3D Scene
-    const scene = new HeroScene();
+    // Initialize components
+    const scene = new window.HeroScene();
+    const animations = new window.SiteAnimations();
+    const cursor = new window.CustomCursor();
 
-    // Initialize Animations
-    const animations = new Animations();
+    // Log initialization for debugging
+    console.log('Project Initialized: 3D Website ready.');
 
-    // Initialize Custom Cursor
-    const cursor = new CustomCursor();
-
-    // Form Handling
-    const contactForm = document.getElementById('contact-form');
+    // Form submission handling
+    const contactForm = document.querySelector('#contact-form');
     if (contactForm) {
         contactForm.addEventListener('submit', (e) => {
             e.preventDefault();
-            const btn = contactForm.querySelector('button');
-            const originalText = btn.textContent;
+            const submitBtn = contactForm.querySelector('button[type="submit"]');
+            const originalText = submitBtn.textContent;
 
-            btn.textContent = 'Sending...';
-            btn.disabled = true;
+            submitBtn.textContent = 'Sending...';
+            submitBtn.disabled = true;
 
-            // Simulate API call
+            // Simulate form submission
             setTimeout(() => {
-                btn.textContent = 'Message Sent!';
+                alert('Thank you! Your message has been sent (simulated).');
+                submitBtn.textContent = originalText;
+                submitBtn.disabled = false;
                 contactForm.reset();
-
-                setTimeout(() => {
-                    btn.textContent = originalText;
-                    btn.disabled = false;
-                }, 3000);
             }, 1500);
         });
     }
@@ -45,6 +41,4 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
     });
-
-    console.log('Future Vision website initialized successfully.');
 });
