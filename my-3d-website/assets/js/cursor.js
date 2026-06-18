@@ -22,6 +22,7 @@ class CustomCursor {
             this.pos.y = e.clientY;
         });
 
+        // Add hover effect for interactable elements
         const interactables = document.querySelectorAll('a, button, .project-card, input, textarea');
 
         interactables.forEach(el => {
@@ -37,7 +38,7 @@ class CustomCursor {
     }
 
     animate() {
-        // Smooth interpolation
+        // Smooth interpolation for lag effect (0.1s)
         this.cursorPos.x += (this.pos.x - this.cursorPos.x) * this.speed;
         this.cursorPos.y += (this.pos.y - this.cursorPos.y) * this.speed;
 

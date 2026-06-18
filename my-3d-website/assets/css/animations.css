@@ -39,15 +39,23 @@
     mix-blend-mode: difference;
 }
 
-/* Scroll Animations placeholders */
-.reveal-text {
+/* Staggered Text Animation */
+.split-text {
     overflow: hidden;
+}
+
+.char {
+    display: inline-block;
 }
 
 /* Initial states for GSAP */
 #about .about-card,
-#projects .project-card,
 #contact .contact-container {
     opacity: 0;
     transform: translateY(40px);
+}
+
+#projects .project-card {
+    opacity: 0;
+    transform: scale(0.8) translateY(40px);
 }
