@@ -101,6 +101,7 @@ class HeroScene {
 
     addEventListeners() {
         window.addEventListener('mousemove', (e) => {
+            // Capped at +/- 0.3 for X and Y
             this.targetMouse.x = (e.clientX / window.innerWidth - 0.5) * 0.6;
             this.targetMouse.y = -(e.clientY / window.innerHeight - 0.5) * 0.6;
         });
@@ -134,5 +135,4 @@ class HeroScene {
     }
 }
 
-// Initialized in main.js
 window.HeroScene = HeroScene;
