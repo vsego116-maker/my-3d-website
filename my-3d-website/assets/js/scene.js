@@ -101,8 +101,9 @@ class HeroScene {
 
     addEventListeners() {
         window.addEventListener('mousemove', (e) => {
-            this.targetMouse.x = (e.clientX / window.innerWidth - 0.5) * 0.6;
-            this.targetMouse.y = -(e.clientY / window.innerHeight - 0.5) * 0.6;
+            // Mouse parallax: geometries shift slightly on mousemove (max ±0.3 on X and Y)
+            this.targetMouse.x = (e.clientX / window.innerWidth - 0.5) * 0.6; // -0.3 to 0.3
+            this.targetMouse.y = -(e.clientY / window.innerHeight - 0.5) * 0.6; // -0.3 to 0.3
         });
 
         window.addEventListener('resize', () => {
