@@ -1,50 +1,39 @@
 document.addEventListener('DOMContentLoaded', () => {
-    // Initialize 3D Scene
+    // Initialize Components
     const scene = new HeroScene();
-
-    // Initialize Animations
     const animations = new Animations();
-
-    // Initialize Custom Cursor
     const cursor = new CustomCursor();
 
-    // Form Handling
+    // Form Submission Handling
     const contactForm = document.getElementById('contact-form');
     if (contactForm) {
         contactForm.addEventListener('submit', (e) => {
             e.preventDefault();
-            const btn = contactForm.querySelector('button');
-            const originalText = btn.textContent;
+            const submitBtn = contactForm.querySelector('button[type="submit"]');
+            const originalText = submitBtn.textContent;
 
-            btn.textContent = 'Sending...';
-            btn.disabled = true;
+            submitBtn.textContent = 'Sending...';
+            submitBtn.disabled = true;
 
-            // Simulate API call
+            // Simulate form submission
             setTimeout(() => {
-                btn.textContent = 'Message Sent!';
+                submitBtn.textContent = 'Message Sent!';
+                submitBtn.style.background = 'var(--cyan)';
                 contactForm.reset();
 
                 setTimeout(() => {
-                    btn.textContent = originalText;
-                    btn.disabled = false;
+                    submitBtn.textContent = originalText;
+                    submitBtn.disabled = false;
+                    submitBtn.style.background = '';
                 }, 3000);
             }, 1500);
         });
     }
 
-    // Smooth scroll for nav links
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener('click', function (e) {
-            e.preventDefault();
-            const target = document.querySelector(this.getAttribute('href'));
-            if (target) {
-                window.scrollTo({
-                    top: target.offsetTop,
-                    behavior: 'smooth'
-                });
-            }
-        });
+    // Refresh ScrollTrigger on resize to ensure animations trigger correctly
+    window.addEventListener('resize', () => {
+        ScrollTrigger.refresh();
     });
 
-    console.log('Future Vision website initialized successfully.');
+    console.log('FUTURE VISION initialization complete.');
 });
