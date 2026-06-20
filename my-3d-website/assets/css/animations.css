@@ -1,6 +1,19 @@
 @keyframes scrollWheel {
     0% { transform: translateX(-50%) translateY(0); opacity: 1; }
-    100% { transform: translateX(-50%) translateY(15px); opacity: 0; }
+    100% { transform: translateX(-50%) translateY(18px); opacity: 0; }
+}
+
+.mouse::after {
+    content: '';
+    width: 5px;
+    height: 10px;
+    background: var(--cyan);
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 3px;
+    animation: scrollWheel 2s cubic-bezier(0.65, 0, 0.35, 1) infinite;
 }
 
 /* Custom Cursor Styles */
@@ -13,41 +26,56 @@
     top: 0;
     left: 0;
     pointer-events: none;
-    z-index: 9999;
-    transition: transform 0.1s ease-out;
+    z-index: 10000;
+    transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.3s ease;
     opacity: 0;
+    mix-blend-mode: difference;
 }
 
 #cursor-glow {
-    width: 200px;
-    height: 200px;
-    background: radial-gradient(circle, rgba(6, 182, 212, 0.15) 0%, rgba(6, 182, 212, 0) 70%);
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(6, 182, 212, 0.2) 0%, rgba(6, 182, 212, 0) 70%);
     border-radius: 50%;
     position: fixed;
     top: 0;
     left: 0;
     pointer-events: none;
-    z-index: 9998;
+    z-index: 9999;
     transform: translate(-50%, -50%);
-    box-shadow: 0 0 20px #06b6d4;
+    box-shadow: 0 0 40px rgba(6, 182, 212, 0.1);
     mix-blend-mode: screen;
     opacity: 0;
+    transition: opacity 0.5s ease;
 }
 
 #custom-cursor.hover {
     transform: scale(3);
-    mix-blend-mode: difference;
 }
 
-/* Scroll Animations placeholders */
+/* GSAP Scroll Trigger Initial States */
+.about-card {
+    opacity: 0;
+    transform: translateY(60px);
+}
+
+.project-card {
+    opacity: 0;
+    transform: scale(0.8);
+}
+
+.contact-container {
+    opacity: 0;
+    transform: translateY(60px);
+}
+
+/* Text Reveal Classes */
 .reveal-text {
+    display: block;
     overflow: hidden;
 }
 
-/* Initial states for GSAP */
-#about .about-card,
-#projects .project-card,
-#contact .contact-container {
-    opacity: 0;
-    transform: translateY(40px);
+.char {
+    display: inline-block;
+    transform: translateY(110%);
 }
