@@ -14,6 +14,9 @@ class HeroScene {
         this.mouse = { x: 0, y: 0 };
         this.targetMouse = { x: 0, y: 0 };
 
+        // Bind animate for performance
+        this.animate = this.animate.bind(this);
+
         this.init();
     }
 
@@ -101,6 +104,7 @@ class HeroScene {
 
     addEventListeners() {
         window.addEventListener('mousemove', (e) => {
+            // max ±0.3 on X and Y
             this.targetMouse.x = (e.clientX / window.innerWidth - 0.5) * 0.6;
             this.targetMouse.y = -(e.clientY / window.innerHeight - 0.5) * 0.6;
         });
@@ -113,7 +117,7 @@ class HeroScene {
     }
 
     animate() {
-        requestAnimationFrame(this.animate.bind(this));
+        requestAnimationFrame(this.animate);
 
         // Smooth mouse parallax
         this.mouse.x += (this.targetMouse.x - this.mouse.x) * 0.05;
