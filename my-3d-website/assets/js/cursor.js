@@ -8,6 +8,9 @@ class CustomCursor {
         this.speed = 0.1;
         this.visible = false;
 
+        // Bind animate for performance
+        this.animate = this.animate.bind(this);
+
         this.init();
     }
 
@@ -22,15 +25,17 @@ class CustomCursor {
             this.pos.y = e.clientY;
         });
 
-        const interactables = document.querySelectorAll('a, button, .project-card, input, textarea');
-
-        interactables.forEach(el => {
-            el.addEventListener('mouseenter', () => {
+        // Use event delegation for better performance and to handle dynamic elements
+        document.addEventListener('mouseover', (e) => {
+            if (e.target.closest('a, button, .project-card, input, textarea')) {
                 this.cursor.classList.add('hover');
-            });
-            el.addEventListener('mouseleave', () => {
+            }
+        });
+
+        document.addEventListener('mouseout', (e) => {
+            if (e.target.closest('a, button, .project-card, input, textarea')) {
                 this.cursor.classList.remove('hover');
-            });
+            }
         });
 
         this.animate();
@@ -48,7 +53,7 @@ class CustomCursor {
         this.glow.style.left = `${this.glowPos.x}px`;
         this.glow.style.top = `${this.glowPos.y}px`;
 
-        requestAnimationFrame(this.animate.bind(this));
+        requestAnimationFrame(this.animate);
     }
 }
 

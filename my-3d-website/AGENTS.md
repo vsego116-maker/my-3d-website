@@ -19,11 +19,12 @@ This is a modern, 3D-heavy portfolio website built using Three.js, GSAP, and pla
 ## Development Guidelines
 - No npm or build steps are used. All libraries are loaded via CDN in `index.html`.
 - Maintain the modular structure of JS and CSS files.
-- The 3D scene is located in `assets/js/scene.js` and should be optimized for performance.
-- Animations should be smooth and trigger on scroll using GSAP ScrollTrigger.
-- The custom cursor is global and defined in `assets/js/cursor.js`.
+- All files must be complete and production-ready. No placeholders.
+- The 3D scene in `assets/js/scene.js` must feature exactly 800 particles and 3 floating geometries.
+- Mouse parallax should be smooth and limited to ±0.3 intensity.
+- Text animations should use character-level staggering via the `splitText` utility.
 
 ## Code Verification
 - Ensure Three.js canvas resizes correctly with the window.
-- Verify that ScrollTrigger markers are removed in production.
-- Check that the glassmorphism effect remains legible on different backgrounds.
+- Verify that ScrollTrigger correctly triggers animations for each section.
+- Custom cursor must have a 0.1s lag and a cyan glow effect.

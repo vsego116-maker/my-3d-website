@@ -6,27 +6,44 @@ class Animations {
     }
 
     init() {
+        this.splitText(".reveal-text");
+        this.splitText(".reveal-text-sub");
         this.heroAnimations();
         this.navbarAnimations();
         this.scrollAnimations();
     }
 
+    splitText(selector) {
+        const elements = document.querySelectorAll(selector);
+        elements.forEach(el => {
+            const text = el.textContent;
+            el.textContent = "";
+            [...text].forEach(char => {
+                const span = document.createElement("span");
+                span.className = "char";
+                span.textContent = char === " " ? "\u00A0" : char;
+                el.appendChild(span);
+            });
+        });
+    }
+
     heroAnimations() {
         const tl = gsap.timeline();
 
-        tl.from(".reveal-text", {
-            y: 100,
-            opacity: 0,
-            duration: 1.2,
-            ease: "power4.out",
-            stagger: 0.2
-        })
-        .from(".reveal-text-sub", {
-            y: 30,
-            opacity: 0,
+        tl.to(".reveal-text .char", {
+            y: 0,
+            opacity: 1,
             duration: 1,
-            ease: "power3.out"
-        }, "-=0.8")
+            ease: "power4.out",
+            stagger: 0.05
+        })
+        .to(".reveal-text-sub .char", {
+            y: 0,
+            opacity: 1,
+            duration: 0.8,
+            ease: "power3.out",
+            stagger: 0.01
+        }, "-=0.5")
         .from(".hero-btns .btn", {
             y: 20,
             opacity: 0,
