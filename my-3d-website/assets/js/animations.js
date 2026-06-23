@@ -6,20 +6,38 @@ class Animations {
     }
 
     init() {
+        this.splitText();
         this.heroAnimations();
         this.navbarAnimations();
         this.scrollAnimations();
     }
 
+    splitText() {
+        const revealTexts = document.querySelectorAll('.reveal-text');
+        revealTexts.forEach(text => {
+            const content = text.textContent;
+            text.textContent = '';
+            text.style.visibility = 'visible';
+
+            content.split('').forEach(char => {
+                const span = document.createElement('span');
+                span.textContent = char === ' ' ? '\u00A0' : char;
+                span.className = 'char';
+                text.appendChild(span);
+            });
+        });
+    }
+
     heroAnimations() {
         const tl = gsap.timeline();
 
-        tl.from(".reveal-text", {
-            y: 100,
-            opacity: 0,
-            duration: 1.2,
+        tl.to(".char", {
+            y: 0,
+            opacity: 1,
+            duration: 1,
             ease: "power4.out",
-            stagger: 0.2
+            stagger: 0.03,
+            delay: 0.5
         })
         .from(".reveal-text-sub", {
             y: 30,
@@ -79,18 +97,18 @@ class Animations {
             opacity: 1,
             duration: 0.8,
             stagger: 0.1,
-            ease: "back.out(1.2)"
+            ease: "back.out(1.4)"
         });
 
         // Contact Section
         gsap.to("#contact .contact-container", {
             scrollTrigger: {
                 trigger: "#contact",
-                start: "top 70%",
+                start: "top 75%",
             },
             y: 0,
             opacity: 1,
-            duration: 1,
+            duration: 1.2,
             ease: "power3.out"
         });
     }
