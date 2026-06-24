@@ -6,27 +6,43 @@ class Animations {
     }
 
     init() {
+        this.splitText(".reveal-text");
         this.heroAnimations();
         this.navbarAnimations();
         this.scrollAnimations();
     }
 
+    splitText(selector) {
+        const elements = document.querySelectorAll(selector);
+        elements.forEach(el => {
+            const text = el.textContent;
+            el.textContent = "";
+            [...text].forEach(char => {
+                const span = document.createElement("span");
+                span.textContent = char === " " ? "\u00A0" : char;
+                span.className = "char";
+                span.style.display = "inline-block";
+                el.appendChild(span);
+            });
+        });
+    }
+
     heroAnimations() {
         const tl = gsap.timeline();
 
-        tl.from(".reveal-text", {
+        tl.from(".reveal-text .char", {
             y: 100,
             opacity: 0,
-            duration: 1.2,
+            duration: 1,
             ease: "power4.out",
-            stagger: 0.2
+            stagger: 0.05
         })
         .from(".reveal-text-sub", {
             y: 30,
             opacity: 0,
             duration: 1,
             ease: "power3.out"
-        }, "-=0.8")
+        }, "-=0.6")
         .from(".hero-btns .btn", {
             y: 20,
             opacity: 0,
@@ -76,6 +92,7 @@ class Animations {
                 start: "top 70%",
             },
             scale: 1,
+            y: 0,
             opacity: 1,
             duration: 0.8,
             stagger: 0.1,

@@ -5,7 +5,7 @@ class CustomCursor {
         this.pos = { x: -100, y: -100 };
         this.cursorPos = { x: -100, y: -100 };
         this.glowPos = { x: -100, y: -100 };
-        this.speed = 0.1;
+        this.speed = 0.15;
         this.visible = false;
 
         this.init();
@@ -15,8 +15,9 @@ class CustomCursor {
         window.addEventListener('mousemove', (e) => {
             if (!this.visible) {
                 this.visible = true;
-                this.cursor.style.opacity = 1;
-                this.glow.style.opacity = 1;
+                this.cursor.style.display = 'block';
+                this.glow.style.display = 'block';
+                gsap.to([this.cursor, this.glow], { opacity: 1, duration: 0.5 });
             }
             this.pos.x = e.clientX;
             this.pos.y = e.clientY;
@@ -33,11 +34,12 @@ class CustomCursor {
             });
         });
 
+        this.animate = this.animate.bind(this);
         this.animate();
     }
 
     animate() {
-        // Smooth interpolation
+        // Smooth interpolation for 0.1s lag
         this.cursorPos.x += (this.pos.x - this.cursorPos.x) * this.speed;
         this.cursorPos.y += (this.pos.y - this.cursorPos.y) * this.speed;
 
@@ -45,10 +47,9 @@ class CustomCursor {
         this.glowPos.y += (this.pos.y - this.glowPos.y) * 0.05;
 
         this.cursor.style.transform = `translate3d(${this.cursorPos.x}px, ${this.cursorPos.y}px, 0)`;
-        this.glow.style.left = `${this.glowPos.x}px`;
-        this.glow.style.top = `${this.glowPos.y}px`;
+        this.glow.style.transform = `translate3d(${this.glowPos.x}px, ${this.glowPos.y}px, 0)`;
 
-        requestAnimationFrame(this.animate.bind(this));
+        requestAnimationFrame(this.animate);
     }
 }
 
