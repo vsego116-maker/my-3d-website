@@ -24,6 +24,7 @@ class HeroScene {
         this.createGeometries();
         this.addFog();
         this.addEventListeners();
+        this.animate = this.animate.bind(this);
         this.animate();
     }
 
@@ -33,15 +34,15 @@ class HeroScene {
     }
 
     createLights() {
-        const ambientLight = new THREE.AmbientLight(0xffffff, 0.5);
+        const ambientLight = new THREE.AmbientLight(0xffffff, 0.4);
         this.scene.add(ambientLight);
 
         this.purpleLight = new THREE.PointLight(0x7c3aed, 2);
-        this.purpleLight.position.set(2, 2, 2);
+        this.purpleLight.position.set(5, 5, 5);
         this.scene.add(this.purpleLight);
 
         this.cyanLight = new THREE.PointLight(0x06b6d4, 2);
-        this.cyanLight.position.set(-2, -2, 2);
+        this.cyanLight.position.set(-5, -5, 5);
         this.scene.add(this.cyanLight);
     }
 
@@ -59,7 +60,7 @@ class HeroScene {
             size: 0.02,
             color: 0xffffff,
             transparent: true,
-            opacity: 0.5
+            opacity: 0.6
         });
 
         this.particles = new THREE.Points(geometry, material);
@@ -74,25 +75,23 @@ class HeroScene {
             color: 0xffffff,
             wireframe: true,
             transparent: true,
-            opacity: 0.2
+            opacity: 0.15
         });
 
-        // Icosahedron
-        const ico = new THREE.Mesh(new THREE.IcosahedronGeometry(1, 0), mat);
-        ico.position.set(-3, 1, -2);
-        this.floatingGroup.add(ico);
+        // 3 floating geometries
+        this.ico = new THREE.Mesh(new THREE.IcosahedronGeometry(1.2, 0), mat);
+        this.ico.position.set(-3, 1, -2);
+        this.floatingGroup.add(this.ico);
 
-        // Torus
-        const torus = new THREE.Mesh(new THREE.TorusGeometry(0.7, 0.2, 16, 100), mat);
-        torus.position.set(3, -1, -1);
-        this.floatingGroup.add(torus);
+        this.torus = new THREE.Mesh(new THREE.TorusGeometry(0.8, 0.25, 16, 100), mat);
+        this.torus.position.set(3, -1.5, -1);
+        this.floatingGroup.add(this.torus);
 
-        // Octahedron
-        const octa = new THREE.Mesh(new THREE.OctahedronGeometry(0.8, 0), mat);
-        octa.position.set(0, 2, -3);
-        this.floatingGroup.add(octa);
+        this.octa = new THREE.Mesh(new THREE.OctahedronGeometry(1, 0), mat);
+        this.octa.position.set(0, 2.5, -3);
+        this.floatingGroup.add(this.octa);
 
-        this.geometries = [ico, torus, octa];
+        this.geometries = [this.ico, this.torus, this.octa];
     }
 
     addFog() {
@@ -101,6 +100,7 @@ class HeroScene {
 
     addEventListeners() {
         window.addEventListener('mousemove', (e) => {
+            // Parallax intensity limited to ±0.3
             this.targetMouse.x = (e.clientX / window.innerWidth - 0.5) * 0.6;
             this.targetMouse.y = -(e.clientY / window.innerHeight - 0.5) * 0.6;
         });
@@ -113,7 +113,7 @@ class HeroScene {
     }
 
     animate() {
-        requestAnimationFrame(this.animate.bind(this));
+        requestAnimationFrame(this.animate);
 
         // Smooth mouse parallax
         this.mouse.x += (this.targetMouse.x - this.mouse.x) * 0.05;
@@ -128,11 +128,10 @@ class HeroScene {
             mesh.rotation.y += 0.005 * (i + 1);
         });
 
-        this.particles.rotation.y += 0.001;
+        this.particles.rotation.y += 0.0005;
 
         this.renderer.render(this.scene, this.camera);
     }
 }
 
-// Initialized in main.js
 window.HeroScene = HeroScene;
