@@ -1,50 +1,52 @@
 document.addEventListener('DOMContentLoaded', () => {
-    // Initialize 3D Scene
+    // 1. Initialize Three.js Scene
     const scene = new HeroScene();
 
-    // Initialize Animations
-    const animations = new Animations();
-
-    // Initialize Custom Cursor
+    // 2. Initialize Custom Cursor
     const cursor = new CustomCursor();
 
-    // Form Handling
+    // 3. Initialize Animations (GSAP)
+    const animations = new Animations();
+
+    // 4. Contact Form Simulated Logic
     const contactForm = document.getElementById('contact-form');
     if (contactForm) {
         contactForm.addEventListener('submit', (e) => {
             e.preventDefault();
-            const btn = contactForm.querySelector('button');
-            const originalText = btn.textContent;
+            const submitBtn = contactForm.querySelector('button[type="submit"]');
+            const originalText = submitBtn.textContent;
 
-            btn.textContent = 'Sending...';
-            btn.disabled = true;
+            // Simple visual feedback
+            submitBtn.textContent = 'SENDING...';
+            submitBtn.disabled = true;
 
-            // Simulate API call
             setTimeout(() => {
-                btn.textContent = 'Message Sent!';
+                submitBtn.textContent = 'MESSAGE SENT!';
                 contactForm.reset();
 
                 setTimeout(() => {
-                    btn.textContent = originalText;
-                    btn.disabled = false;
+                    submitBtn.textContent = originalText;
+                    submitBtn.disabled = false;
                 }, 3000);
             }, 1500);
         });
     }
 
-    // Smooth scroll for nav links
+    // 5. Smooth Scroll for all internal links
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener('click', function (e) {
+        anchor.addEventListener('click', function(e) {
             e.preventDefault();
-            const target = document.querySelector(this.getAttribute('href'));
-            if (target) {
+            const targetId = this.getAttribute('href');
+            const targetElement = document.querySelector(targetId);
+
+            if (targetElement) {
                 window.scrollTo({
-                    top: target.offsetTop,
+                    top: targetElement.offsetTop,
                     behavior: 'smooth'
                 });
             }
         });
     });
 
-    console.log('Future Vision website initialized successfully.');
+    console.log('--- FUTURE VISION Initialized ---');
 });
