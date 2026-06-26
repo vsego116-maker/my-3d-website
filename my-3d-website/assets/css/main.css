@@ -19,6 +19,7 @@
 
 html {
     scroll-behavior: smooth;
+    overflow-x: hidden;
 }
 
 body {
@@ -27,13 +28,16 @@ body {
     font-family: 'Space Grotesk', sans-serif;
     overflow-x: hidden;
     line-height: 1.6;
-    cursor: none; /* Hide default cursor */
+    cursor: none !important; /* Hide default cursor globally */
+}
+
+a, button, input, textarea {
+    cursor: none !important;
 }
 
 a {
     text-decoration: none;
     color: inherit;
-    cursor: none;
 }
 
 ul {
@@ -52,6 +56,7 @@ section {
     display: flex;
     align-items: center;
     position: relative;
+    z-index: 1;
 }
 
 .gradient-text {
@@ -67,8 +72,9 @@ section {
 }
 
 .section-header h2 {
-    font-size: 3rem;
+    font-size: clamp(2.5rem, 5vw, 3.5rem);
     margin-bottom: 20px;
+    font-weight: 700;
 }
 
 .section-header p {
@@ -86,13 +92,14 @@ section {
     width: 100%;
     z-index: 1000;
     padding: 30px 0;
-    transition: var(--transition);
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 #navbar.scrolled {
     padding: 15px 0;
     background: rgba(10, 10, 15, 0.8);
-    backdrop-filter: blur(10px);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
     border-bottom: 1px solid var(--glass-border);
 }
 
@@ -119,46 +126,71 @@ section {
 
 .nav-links a {
     font-weight: 500;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
     transition: var(--transition);
     position: relative;
+    color: var(--text-dim);
 }
 
 .nav-links a:hover {
-    color: var(--cyan);
+    color: var(--text-main);
+}
+
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--cyan);
+    transition: var(--transition);
+}
+
+.nav-links a:hover::after {
+    width: 100%;
 }
 
 /* Footer */
 footer {
-    padding: 60px 0;
+    padding: 80px 0;
     border-top: 1px solid var(--glass-border);
+    position: relative;
+    z-index: 1;
 }
 
 .footer-content {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 30px;
+    gap: 40px;
 }
 
 .social-links {
     display: flex;
-    gap: 20px;
+    gap: 25px;
 }
 
 .social-links a {
-    width: 40px;
-    height: 40px;
+    width: 45px;
+    height: 45px;
     border-radius: 50%;
     border: 1px solid var(--glass-border);
     display: flex;
     align-items: center;
     justify-content: center;
     transition: var(--transition);
+    font-size: 0.8rem;
+    font-weight: 600;
 }
 
 .social-links a:hover {
     background: var(--purple);
     border-color: var(--purple);
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(124, 58, 237, 0.4);
 }
 
 .copyright {
@@ -171,7 +203,7 @@ footer {
         display: none;
     }
 
-    .section-header h2 {
-        font-size: 2.2rem;
+    section {
+        padding: 60px 0;
     }
 }
