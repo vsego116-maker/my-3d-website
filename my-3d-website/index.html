@@ -3,7 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Future Vision | 3D Experience</title>
+    <title>FUTURE VISION | Immersive 3D Experience</title>
+
+    <!-- SEO & Favicon (Placeholders for real ones) -->
+    <meta name="description" content="A cutting-edge 3D portfolio experience built with Three.js and GSAP.">
+
+    <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -19,9 +24,11 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.9.1/ScrollTrigger.min.js"></script>
 </head>
 <body>
+    <!-- Custom Cursor -->
     <div id="custom-cursor"></div>
     <div id="cursor-glow"></div>
 
+    <!-- Navigation -->
     <nav id="navbar">
         <div class="container">
             <a href="#" class="logo">FUTURE<span>VISION</span></a>
@@ -39,6 +46,7 @@
     </nav>
 
     <main>
+        <!-- Hero Section -->
         <section id="hero">
             <canvas id="hero-canvas"></canvas>
             <div class="hero-content container">
@@ -54,40 +62,41 @@
             </div>
         </section>
 
+        <!-- About Section -->
         <section id="about">
             <div class="container">
                 <div class="section-header">
                     <h2 class="gradient-text">Who We Are</h2>
-                    <p>We blend art and technology to create memorable digital journeys.</p>
+                    <p>We blend art and technology to create memorable digital journeys that resonate with users on a deeper level.</p>
                 </div>
                 <div class="about-grid">
                     <div class="glass-card about-card">
                         <div class="card-icon">⚡</div>
                         <h3>Innovation</h3>
-                        <p>Constantly exploring new technologies to stay ahead of the curve and deliver unique solutions.</p>
+                        <p>Constantly exploring new technologies to stay ahead of the curve and deliver unique, forward-thinking solutions.</p>
                     </div>
                     <div class="glass-card about-card">
                         <div class="card-icon">🎨</div>
                         <h3>Design</h3>
-                        <p>Meticulous attention to detail and aesthetic excellence in every pixel we craft.</p>
+                        <p>Meticulous attention to detail and aesthetic excellence in every pixel we craft, ensuring a premium feel.</p>
                     </div>
                     <div class="glass-card about-card">
                         <div class="card-icon">🚀</div>
                         <h3>Performance</h3>
-                        <p>Optimized experiences that run smoothly across all devices and platforms.</p>
+                        <p>Optimized experiences that run smoothly across all devices, from mobile to ultra-wide desktop monitors.</p>
                     </div>
                 </div>
             </div>
         </section>
 
+        <!-- Projects Section -->
         <section id="projects">
             <div class="container">
                 <div class="section-header">
                     <h2 class="gradient-text">Our Work</h2>
-                    <p>A showcase of our latest 3D projects and digital experiments.</p>
+                    <p>A showcase of our latest 3D projects and digital experiments that push the limits of the web.</p>
                 </div>
                 <div class="projects-grid">
-                    <!-- Project Item 1 -->
                     <div class="project-card">
                         <div class="project-image" style="background: linear-gradient(45deg, #7c3aed, #06b6d4);"></div>
                         <div class="project-overlay">
@@ -96,7 +105,6 @@
                             <a href="#" class="btn-sm">View Project</a>
                         </div>
                     </div>
-                    <!-- Project Item 2 -->
                     <div class="project-card">
                         <div class="project-image" style="background: linear-gradient(45deg, #06b6d4, #ec4899);"></div>
                         <div class="project-overlay">
@@ -105,7 +113,6 @@
                             <a href="#" class="btn-sm">View Project</a>
                         </div>
                     </div>
-                    <!-- Project Item 3 -->
                     <div class="project-card">
                         <div class="project-image" style="background: linear-gradient(45deg, #ec4899, #7c3aed);"></div>
                         <div class="project-overlay">
@@ -114,7 +121,6 @@
                             <a href="#" class="btn-sm">View Project</a>
                         </div>
                     </div>
-                    <!-- Project Item 4 -->
                     <div class="project-card">
                         <div class="project-image" style="background: linear-gradient(45deg, #7c3aed, #ec4899);"></div>
                         <div class="project-overlay">
@@ -123,7 +129,6 @@
                             <a href="#" class="btn-sm">View Project</a>
                         </div>
                     </div>
-                    <!-- Project Item 5 -->
                     <div class="project-card">
                         <div class="project-image" style="background: linear-gradient(45deg, #06b6d4, #7c3aed);"></div>
                         <div class="project-overlay">
@@ -132,7 +137,6 @@
                             <a href="#" class="btn-sm">View Project</a>
                         </div>
                     </div>
-                    <!-- Project Item 6 -->
                     <div class="project-card">
                         <div class="project-image" style="background: linear-gradient(45deg, #ec4899, #06b6d4);"></div>
                         <div class="project-overlay">
@@ -145,12 +149,13 @@
             </div>
         </section>
 
+        <!-- Contact Section -->
         <section id="contact">
             <div class="container">
                 <div class="contact-container glass-card">
                     <div class="section-header">
                         <h2 class="gradient-text">Let's Talk</h2>
-                        <p>Have a project in mind? Let's build something amazing together.</p>
+                        <p>Have a project in mind? Reach out and let's build something amazing together.</p>
                     </div>
                     <form id="contact-form">
                         <div class="form-group">
@@ -169,6 +174,7 @@
         </section>
     </main>
 
+    <!-- Footer -->
     <footer>
         <div class="container">
             <div class="footer-content">
@@ -176,12 +182,12 @@
                     <a href="#" class="logo">FUTURE<span>VISION</span></a>
                 </div>
                 <div class="social-links">
-                    <a href="#">TW</a>
-                    <a href="#">IG</a>
-                    <a href="#">LI</a>
-                    <a href="#">BE</a>
+                    <a href="#" aria-label="Twitter">TW</a>
+                    <a href="#" aria-label="Instagram">IG</a>
+                    <a href="#" aria-label="LinkedIn">LI</a>
+                    <a href="#" aria-label="Behance">BE</a>
                 </div>
-                <p class="copyright">&copy; 2023 Future Vision. All rights reserved.</p>
+                <p class="copyright">&copy; 2023 Future Vision. All rights reserved. Crafting the digital frontier.</p>
             </div>
         </div>
     </footer>

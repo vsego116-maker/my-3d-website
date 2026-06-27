@@ -22,8 +22,10 @@ This is a modern, 3D-heavy portfolio website built using Three.js, GSAP, and pla
 - The 3D scene is located in `assets/js/scene.js` and should be optimized for performance.
 - Animations should be smooth and trigger on scroll using GSAP ScrollTrigger.
 - The custom cursor is global and defined in `assets/js/cursor.js`.
+- The `splitText` utility in `animations.js` should be used for staggered text reveals to ensure consistent animation behavior across headers.
 
 ## Code Verification
 - Ensure Three.js canvas resizes correctly with the window.
 - Verify that ScrollTrigger markers are removed in production.
 - Check that the glassmorphism effect remains legible on different backgrounds.
+- Confirm that the custom cursor follows the mouse with the specified 0.1s lag.

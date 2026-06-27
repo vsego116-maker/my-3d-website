@@ -1,6 +1,8 @@
 class HeroScene {
     constructor() {
         this.canvas = document.getElementById('hero-canvas');
+        if (!this.canvas) return;
+
         this.renderer = new THREE.WebGLRenderer({
             canvas: this.canvas,
             antialias: true,
@@ -33,15 +35,15 @@ class HeroScene {
     }
 
     createLights() {
-        const ambientLight = new THREE.AmbientLight(0xffffff, 0.5);
+        const ambientLight = new THREE.AmbientLight(0xffffff, 0.4);
         this.scene.add(ambientLight);
 
-        this.purpleLight = new THREE.PointLight(0x7c3aed, 2);
-        this.purpleLight.position.set(2, 2, 2);
+        this.purpleLight = new THREE.PointLight(0x7c3aed, 2.5);
+        this.purpleLight.position.set(4, 4, 4);
         this.scene.add(this.purpleLight);
 
-        this.cyanLight = new THREE.PointLight(0x06b6d4, 2);
-        this.cyanLight.position.set(-2, -2, 2);
+        this.cyanLight = new THREE.PointLight(0x06b6d4, 2.5);
+        this.cyanLight.position.set(-4, -4, 4);
         this.scene.add(this.cyanLight);
     }
 
@@ -51,15 +53,16 @@ class HeroScene {
         const positions = new Float32Array(count * 3);
 
         for (let i = 0; i < count * 3; i++) {
-            positions[i] = (Math.random() - 0.5) * 15;
+            positions[i] = (Math.random() - 0.5) * 18;
         }
 
         geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
         const material = new THREE.PointsMaterial({
-            size: 0.02,
+            size: 0.03,
             color: 0xffffff,
             transparent: true,
-            opacity: 0.5
+            opacity: 0.6,
+            blending: THREE.AdditiveBlending
         });
 
         this.particles = new THREE.Points(geometry, material);
@@ -74,22 +77,23 @@ class HeroScene {
             color: 0xffffff,
             wireframe: true,
             transparent: true,
-            opacity: 0.2
+            opacity: 0.15,
+            shininess: 100
         });
 
         // Icosahedron
-        const ico = new THREE.Mesh(new THREE.IcosahedronGeometry(1, 0), mat);
-        ico.position.set(-3, 1, -2);
+        const ico = new THREE.Mesh(new THREE.IcosahedronGeometry(1.2, 0), mat);
+        ico.position.set(-3.5, 1.5, -2);
         this.floatingGroup.add(ico);
 
         // Torus
-        const torus = new THREE.Mesh(new THREE.TorusGeometry(0.7, 0.2, 16, 100), mat);
-        torus.position.set(3, -1, -1);
+        const torus = new THREE.Mesh(new THREE.TorusGeometry(0.8, 0.25, 16, 100), mat);
+        torus.position.set(3.5, -1.5, -1);
         this.floatingGroup.add(torus);
 
         // Octahedron
-        const octa = new THREE.Mesh(new THREE.OctahedronGeometry(0.8, 0), mat);
-        octa.position.set(0, 2, -3);
+        const octa = new THREE.Mesh(new THREE.OctahedronGeometry(1, 0), mat);
+        octa.position.set(0, 2.5, -3);
         this.floatingGroup.add(octa);
 
         this.geometries = [ico, torus, octa];
@@ -101,6 +105,7 @@ class HeroScene {
 
     addEventListeners() {
         window.addEventListener('mousemove', (e) => {
+            // Parallax intensity ±0.3 as requested
             this.targetMouse.x = (e.clientX / window.innerWidth - 0.5) * 0.6;
             this.targetMouse.y = -(e.clientY / window.innerHeight - 0.5) * 0.6;
         });
@@ -124,15 +129,15 @@ class HeroScene {
 
         // Animate geometries
         this.geometries.forEach((mesh, i) => {
-            mesh.rotation.x += 0.005 * (i + 1);
-            mesh.rotation.y += 0.005 * (i + 1);
+            mesh.rotation.x += 0.006 * (i + 1);
+            mesh.rotation.y += 0.006 * (i + 1);
         });
 
-        this.particles.rotation.y += 0.001;
+        this.particles.rotation.y += 0.0008;
+        this.particles.rotation.x += 0.0004;
 
         this.renderer.render(this.scene, this.camera);
     }
 }
 
-// Initialized in main.js
 window.HeroScene = HeroScene;

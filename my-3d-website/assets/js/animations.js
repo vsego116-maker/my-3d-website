@@ -6,34 +6,70 @@ class Animations {
     }
 
     init() {
+        this.splitText(".reveal-text");
         this.heroAnimations();
         this.navbarAnimations();
         this.scrollAnimations();
     }
 
+    splitText(selector) {
+        const elements = document.querySelectorAll(selector);
+        elements.forEach(el => {
+            const text = el.textContent;
+            el.innerHTML = "";
+
+            // Split by words first to prevent awkward wrapping
+            const words = text.split(" ");
+            words.forEach((word, index) => {
+                const wordSpan = document.createElement("span");
+                wordSpan.style.whiteSpace = "nowrap";
+                wordSpan.style.display = "inline-block";
+
+                [...word].forEach(char => {
+                    const charSpan = document.createElement("span");
+                    charSpan.className = "char";
+                    charSpan.textContent = char;
+                    wordSpan.appendChild(charSpan);
+                });
+
+                el.appendChild(wordSpan);
+
+                // Add space after word if not the last one
+                if (index < words.length - 1) {
+                    const space = document.createElement("span");
+                    space.innerHTML = "&nbsp;";
+                    el.appendChild(space);
+                }
+            });
+        });
+    }
+
     heroAnimations() {
         const tl = gsap.timeline();
 
-        tl.from(".reveal-text", {
+        tl.from(".char", {
             y: 100,
             opacity: 0,
             duration: 1.2,
             ease: "power4.out",
-            stagger: 0.2
+            stagger: {
+                amount: 0.8,
+                from: "start"
+            }
         })
         .from(".reveal-text-sub", {
             y: 30,
             opacity: 0,
             duration: 1,
             ease: "power3.out"
-        }, "-=0.8")
+        }, "-=0.6")
         .from(".hero-btns .btn", {
             y: 20,
             opacity: 0,
             duration: 0.8,
             ease: "power3.out",
             stagger: 0.2
-        }, "-=0.6")
+        }, "-=0.8")
         .from(".scroll-indicator", {
             opacity: 0,
             duration: 1
@@ -56,7 +92,7 @@ class Animations {
     }
 
     scrollAnimations() {
-        // About Section
+        // About Section Cards
         gsap.to("#about .about-card", {
             scrollTrigger: {
                 trigger: "#about",
@@ -64,12 +100,12 @@ class Animations {
             },
             y: 0,
             opacity: 1,
-            duration: 1,
+            duration: 1.2,
             stagger: 0.2,
             ease: "power3.out"
         });
 
-        // Projects Section
+        // Projects Section Grid
         gsap.to("#projects .project-card", {
             scrollTrigger: {
                 trigger: "#projects",
@@ -77,20 +113,20 @@ class Animations {
             },
             scale: 1,
             opacity: 1,
-            duration: 0.8,
+            duration: 1,
             stagger: 0.1,
-            ease: "back.out(1.2)"
+            ease: "back.out(1.4)"
         });
 
-        // Contact Section
+        // Contact Section Form
         gsap.to("#contact .contact-container", {
             scrollTrigger: {
                 trigger: "#contact",
-                start: "top 70%",
+                start: "top 75%",
             },
             y: 0,
             opacity: 1,
-            duration: 1,
+            duration: 1.2,
             ease: "power3.out"
         });
     }
