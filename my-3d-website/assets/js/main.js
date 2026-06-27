@@ -8,7 +8,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // Initialize Custom Cursor
     const cursor = new CustomCursor();
 
-    // Form Handling
+    // Contact Form Handling
     const contactForm = document.getElementById('contact-form');
     if (contactForm) {
         contactForm.addEventListener('submit', (e) => {
@@ -16,27 +16,30 @@ document.addEventListener('DOMContentLoaded', () => {
             const btn = contactForm.querySelector('button');
             const originalText = btn.textContent;
 
-            btn.textContent = 'Sending...';
+            btn.textContent = 'SENDING...';
             btn.disabled = true;
 
-            // Simulate API call
+            // Simulate API interaction
             setTimeout(() => {
-                btn.textContent = 'Message Sent!';
+                btn.textContent = 'MESSAGE SENT!';
                 contactForm.reset();
 
                 setTimeout(() => {
                     btn.textContent = originalText;
                     btn.disabled = false;
                 }, 3000);
-            }, 1500);
+            }, 1800);
         });
     }
 
-    // Smooth scroll for nav links
+    // Smooth scroll for navigation
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         anchor.addEventListener('click', function (e) {
             e.preventDefault();
-            const target = document.querySelector(this.getAttribute('href'));
+            const targetId = this.getAttribute('href');
+            if (targetId === "#") return;
+
+            const target = document.querySelector(targetId);
             if (target) {
                 window.scrollTo({
                     top: target.offsetTop,
@@ -46,5 +49,15 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    console.log('Future Vision website initialized successfully.');
+    // Mobile Menu Toggle (Basic)
+    const mobileBtn = document.querySelector('.mobile-menu-btn');
+    const navLinks = document.querySelector('.nav-links');
+    if (mobileBtn && navLinks) {
+        mobileBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            mobileBtn.classList.toggle('open');
+        });
+    }
+
+    console.log('%c FUTURE VISION %c v1.0 initialized ', 'background: #7c3aed; color: #fff; font-weight: bold;', 'background: #06b6d4; color: #fff;');
 });

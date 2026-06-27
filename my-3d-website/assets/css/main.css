@@ -27,13 +27,11 @@ body {
     font-family: 'Space Grotesk', sans-serif;
     overflow-x: hidden;
     line-height: 1.6;
-    cursor: none; /* Hide default cursor */
+    cursor: none !important; /* Hide default cursor globally */
 }
 
-a {
-    text-decoration: none;
-    color: inherit;
-    cursor: none;
+a, button {
+    cursor: none !important;
 }
 
 ul {
@@ -67,8 +65,9 @@ section {
 }
 
 .section-header h2 {
-    font-size: 3rem;
+    font-size: 3.5rem;
     margin-bottom: 20px;
+    font-weight: 700;
 }
 
 .section-header p {
@@ -92,7 +91,8 @@ section {
 #navbar.scrolled {
     padding: 15px 0;
     background: rgba(10, 10, 15, 0.8);
-    backdrop-filter: blur(10px);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
     border-bottom: 1px solid var(--glass-border);
 }
 
@@ -106,6 +106,8 @@ section {
     font-weight: 700;
     font-size: 1.5rem;
     letter-spacing: 2px;
+    text-decoration: none;
+    color: white;
 }
 
 .logo span {
@@ -121,6 +123,8 @@ section {
     font-weight: 500;
     transition: var(--transition);
     position: relative;
+    text-decoration: none;
+    color: white;
 }
 
 .nav-links a:hover {
@@ -131,6 +135,7 @@ section {
 footer {
     padding: 60px 0;
     border-top: 1px solid var(--glass-border);
+    background: rgba(10, 10, 15, 0.5);
 }
 
 .footer-content {
@@ -146,24 +151,30 @@ footer {
 }
 
 .social-links a {
-    width: 40px;
-    height: 40px;
+    width: 45px;
+    height: 45px;
     border-radius: 50%;
     border: 1px solid var(--glass-border);
     display: flex;
     align-items: center;
     justify-content: center;
     transition: var(--transition);
+    text-decoration: none;
+    color: white;
+    font-weight: 600;
+    font-size: 0.8rem;
 }
 
 .social-links a:hover {
     background: var(--purple);
     border-color: var(--purple);
+    transform: translateY(-3px);
 }
 
 .copyright {
     color: var(--text-dim);
     font-size: 0.9rem;
+    text-align: center;
 }
 
 @media (max-width: 768px) {
@@ -172,6 +183,6 @@ footer {
     }
 
     .section-header h2 {
-        font-size: 2.2rem;
+        font-size: 2.5rem;
     }
 }
