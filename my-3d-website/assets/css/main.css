@@ -3,12 +3,13 @@
     --purple: #7c3aed;
     --cyan: #06b6d4;
     --pink: #ec4899;
-    --text-main: #ffffff;
+    --text-white: #ffffff;
     --text-dim: rgba(255, 255, 255, 0.7);
     --glass-bg: rgba(255, 255, 255, 0.05);
     --glass-border: rgba(255, 255, 255, 0.1);
-    --container-width: 1200px;
-    --transition: all 0.3s ease;
+    --nav-height: 100px;
+    --container-max: 1200px;
+    --transition-smooth: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 * {
@@ -23,25 +24,19 @@ html {
 
 body {
     background-color: var(--bg-color);
-    color: var(--text-main);
+    color: var(--text-white);
     font-family: 'Space Grotesk', sans-serif;
     overflow-x: hidden;
+    cursor: none !important; /* Hide default cursor */
     line-height: 1.6;
-    cursor: none; /* Hide default cursor */
 }
 
-a {
-    text-decoration: none;
-    color: inherit;
-    cursor: none;
-}
-
-ul {
-    list-style: none;
+a, button {
+    cursor: none !important;
 }
 
 .container {
-    max-width: var(--container-width);
+    max-width: var(--container-max);
     margin: 0 auto;
     padding: 0 20px;
 }
@@ -54,6 +49,7 @@ section {
     position: relative;
 }
 
+/* Typography */
 .gradient-text {
     background: linear-gradient(135deg, var(--purple), var(--cyan), var(--pink));
     -webkit-background-clip: text;
@@ -67,13 +63,14 @@ section {
 }
 
 .section-header h2 {
-    font-size: 3rem;
+    font-size: clamp(2.5rem, 8vw, 4rem);
     margin-bottom: 20px;
+    font-weight: 700;
 }
 
 .section-header p {
-    font-size: 1.2rem;
     color: var(--text-dim);
+    font-size: 1.2rem;
     max-width: 600px;
     margin: 0 auto;
 }
@@ -84,15 +81,18 @@ section {
     top: 0;
     left: 0;
     width: 100%;
+    height: var(--nav-height);
+    display: flex;
+    align-items: center;
     z-index: 1000;
-    padding: 30px 0;
-    transition: var(--transition);
+    transition: var(--transition-smooth);
 }
 
 #navbar.scrolled {
-    padding: 15px 0;
+    height: 70px;
     background: rgba(10, 10, 15, 0.8);
-    backdrop-filter: blur(10px);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
     border-bottom: 1px solid var(--glass-border);
 }
 
@@ -100,12 +100,15 @@ section {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    width: 100%;
 }
 
 .logo {
-    font-weight: 700;
     font-size: 1.5rem;
+    font-weight: 700;
     letter-spacing: 2px;
+    text-decoration: none;
+    color: white;
 }
 
 .logo span {
@@ -118,13 +121,30 @@ section {
 }
 
 .nav-links a {
+    text-decoration: none;
+    color: white;
     font-weight: 500;
-    transition: var(--transition);
-    position: relative;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: var(--transition-smooth);
 }
 
 .nav-links a:hover {
     color: var(--cyan);
+}
+
+.mobile-toggle {
+    display: none;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.mobile-toggle span {
+    width: 25px;
+    height: 2px;
+    background: white;
+    transition: var(--transition-smooth);
 }
 
 /* Footer */
@@ -133,7 +153,7 @@ footer {
     border-top: 1px solid var(--glass-border);
 }
 
-.footer-content {
+.footer-wrap {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -146,32 +166,38 @@ footer {
 }
 
 .social-links a {
-    width: 40px;
-    height: 40px;
+    width: 45px;
+    height: 45px;
     border-radius: 50%;
     border: 1px solid var(--glass-border);
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: var(--transition);
+    text-decoration: none;
+    color: white;
+    transition: var(--transition-smooth);
 }
 
 .social-links a:hover {
     background: var(--purple);
     border-color: var(--purple);
+    transform: translateY(-5px);
 }
 
-.copyright {
+footer p {
     color: var(--text-dim);
     font-size: 0.9rem;
 }
 
+/* Responsive */
 @media (max-width: 768px) {
     .nav-links {
         display: none;
     }
-
+    .mobile-toggle {
+        display: flex;
+    }
     .section-header h2 {
-        font-size: 2.2rem;
+        font-size: 2.5rem;
     }
 }
