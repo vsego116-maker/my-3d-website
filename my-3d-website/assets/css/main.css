@@ -1,14 +1,19 @@
 :root {
+    /* Colors */
     --bg-color: #0a0a0f;
     --purple: #7c3aed;
     --cyan: #06b6d4;
     --pink: #ec4899;
     --text-main: #ffffff;
     --text-dim: rgba(255, 255, 255, 0.7);
+
+    /* Glassmorphism */
     --glass-bg: rgba(255, 255, 255, 0.05);
     --glass-border: rgba(255, 255, 255, 0.1);
+
+    /* Layout */
     --container-width: 1200px;
-    --transition: all 0.3s ease;
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 * {
@@ -19,25 +24,20 @@
 
 html {
     scroll-behavior: smooth;
+    overflow-x: hidden;
 }
 
 body {
     background-color: var(--bg-color);
     color: var(--text-main);
     font-family: 'Space Grotesk', sans-serif;
-    overflow-x: hidden;
     line-height: 1.6;
-    cursor: none; /* Hide default cursor */
+    overflow-x: hidden;
+    cursor: none !important; /* Hide default cursor globally */
 }
 
-a {
-    text-decoration: none;
-    color: inherit;
-    cursor: none;
-}
-
-ul {
-    list-style: none;
+a, button {
+    cursor: none !important;
 }
 
 .container {
@@ -47,27 +47,34 @@ ul {
 }
 
 section {
-    padding: 100px 0;
+    padding: 120px 0;
     min-height: 100vh;
     display: flex;
     align-items: center;
     position: relative;
+    z-index: 1;
+}
+
+/* Typography */
+h1, h2, h3, h4 {
+    font-weight: 700;
+    line-height: 1.2;
 }
 
 .gradient-text {
     background: linear-gradient(135deg, var(--purple), var(--cyan), var(--pink));
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
-    display: inline-block;
+    background-clip: text;
 }
 
 .section-header {
     text-align: center;
-    margin-bottom: 60px;
+    margin-bottom: 80px;
 }
 
 .section-header h2 {
-    font-size: 3rem;
+    font-size: 3.5rem;
     margin-bottom: 20px;
 }
 
@@ -92,7 +99,7 @@ section {
 #navbar.scrolled {
     padding: 15px 0;
     background: rgba(10, 10, 15, 0.8);
-    backdrop-filter: blur(10px);
+    backdrop-filter: blur(20px);
     border-bottom: 1px solid var(--glass-border);
 }
 
@@ -103,8 +110,10 @@ section {
 }
 
 .logo {
-    font-weight: 700;
     font-size: 1.5rem;
+    font-weight: 700;
+    text-decoration: none;
+    color: white;
     letter-spacing: 2px;
 }
 
@@ -115,12 +124,31 @@ section {
 .nav-links {
     display: flex;
     gap: 40px;
+    list-style: none;
 }
 
 .nav-links a {
+    text-decoration: none;
+    color: white;
     font-weight: 500;
+    font-size: 1rem;
     transition: var(--transition);
     position: relative;
+}
+
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--cyan);
+    transition: var(--transition);
+}
+
+.nav-links a:hover::after {
+    width: 100%;
 }
 
 .nav-links a:hover {
@@ -129,7 +157,8 @@ section {
 
 /* Footer */
 footer {
-    padding: 60px 0;
+    padding: 80px 0 40px;
+    background: rgba(255, 255, 255, 0.02);
     border-top: 1px solid var(--glass-border);
 }
 
@@ -137,28 +166,33 @@ footer {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 30px;
+    gap: 40px;
 }
 
 .social-links {
     display: flex;
-    gap: 20px;
+    gap: 30px;
 }
 
 .social-links a {
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    border: 1px solid var(--glass-border);
+    text-decoration: none;
+    color: white;
+    font-weight: 600;
+    font-size: 0.9rem;
+    width: 45px;
+    height: 45px;
     display: flex;
     align-items: center;
     justify-content: center;
+    border: 1px solid var(--glass-border);
+    border-radius: 50%;
     transition: var(--transition);
 }
 
 .social-links a:hover {
     background: var(--purple);
     border-color: var(--purple);
+    transform: translateY(-5px);
 }
 
 .copyright {
@@ -166,12 +200,31 @@ footer {
     font-size: 0.9rem;
 }
 
+/* Mobile Toggle */
+.mobile-toggle {
+    display: none;
+    flex-direction: column;
+    gap: 6px;
+    cursor: pointer;
+}
+
+.mobile-toggle span {
+    width: 25px;
+    height: 2px;
+    background: white;
+    transition: var(--transition);
+}
+
 @media (max-width: 768px) {
     .nav-links {
-        display: none;
+        display: none; /* Mobile menu logic in main.js if needed */
+    }
+
+    .mobile-toggle {
+        display: flex;
     }
 
     .section-header h2 {
-        font-size: 2.2rem;
+        font-size: 2.5rem;
     }
 }

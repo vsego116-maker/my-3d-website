@@ -1,50 +1,76 @@
 document.addEventListener('DOMContentLoaded', () => {
-    // Initialize 3D Scene
-    const scene = new HeroScene();
+    // 1. Initialize 3D Hero Scene
+    const heroScene = new HeroScene();
 
-    // Initialize Animations
+    // 2. Initialize Animations (Split text, ScrollTriggers)
     const animations = new Animations();
 
-    // Initialize Custom Cursor
-    const cursor = new CustomCursor();
+    // 3. Initialize Custom Cursor
+    const customCursor = new CustomCursor();
 
-    // Form Handling
+    // 4. Contact Form Handling
     const contactForm = document.getElementById('contact-form');
     if (contactForm) {
         contactForm.addEventListener('submit', (e) => {
             e.preventDefault();
-            const btn = contactForm.querySelector('button');
-            const originalText = btn.textContent;
 
-            btn.textContent = 'Sending...';
-            btn.disabled = true;
+            const submitBtn = contactForm.querySelector('button[type="submit"]');
+            const originalText = submitBtn.textContent;
 
-            // Simulate API call
+            // UI Feedback
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'SENDING...';
+
+            // Simulate API Call
             setTimeout(() => {
-                btn.textContent = 'Message Sent!';
+                submitBtn.textContent = 'MESSAGE SENT!';
                 contactForm.reset();
 
+                // Reset button after 3 seconds
                 setTimeout(() => {
-                    btn.textContent = originalText;
-                    btn.disabled = false;
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = originalText;
                 }, 3000);
             }, 1500);
         });
     }
 
-    // Smooth scroll for nav links
+    // 5. Mobile Menu Toggle (Simplified)
+    const mobileToggle = document.querySelector('.mobile-toggle');
+    const navLinks = document.querySelector('.nav-links');
+
+    if (mobileToggle) {
+        mobileToggle.addEventListener('click', () => {
+            navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
+            if (navLinks.style.display === 'flex') {
+                navLinks.style.flexDirection = 'column';
+                navLinks.style.position = 'absolute';
+                navLinks.style.top = '100%';
+                navLinks.style.left = '0';
+                navLinks.style.width = '100%';
+                navLinks.style.background = 'rgba(10, 10, 15, 0.95)';
+                navLinks.style.padding = '20px';
+                navLinks.style.borderBottom = '1px solid rgba(255, 255, 255, 0.1)';
+            }
+        });
+    }
+
+    // 6. Smooth Scrolling for all internal links
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         anchor.addEventListener('click', function (e) {
             e.preventDefault();
-            const target = document.querySelector(this.getAttribute('href'));
-            if (target) {
+            const targetId = this.getAttribute('href');
+            if (targetId === '#') return;
+
+            const targetElement = document.querySelector(targetId);
+            if (targetElement) {
                 window.scrollTo({
-                    top: target.offsetTop,
+                    top: targetElement.offsetTop,
                     behavior: 'smooth'
                 });
             }
         });
     });
 
-    console.log('Future Vision website initialized successfully.');
+    console.log('--- FUTURE VISION INITIALIZED ---');
 });

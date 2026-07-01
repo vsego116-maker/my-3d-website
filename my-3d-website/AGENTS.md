@@ -1,29 +1,39 @@
 # Agent Instructions for My 3D Website
 
 ## Project Overview
-This is a modern, 3D-heavy portfolio website built using Three.js, GSAP, and plain HTML/CSS. It follows a dark-themed glassmorphism aesthetic.
+This is a modern, 3D-heavy portfolio website built using Three.js, GSAP, and vanilla JavaScript. The project emphasizes immersive design with glassmorphism, 3D backgrounds, and smooth scroll animations.
 
 ## Tech Stack
-- **Three.js (r128)**: Powering the background 3D scene in the hero section.
-- **GSAP & ScrollTrigger**: Handling all scroll-based and entry animations.
-- **Vanilla JS**: Coordinating the components without build tools.
-- **CSS3**: Using modern features like `backdrop-filter` and CSS variables.
+- **Three.js (r128)**: Handles the 3D WebGL background in the hero section.
+- **GSAP (with ScrollTrigger)**: Manages all scroll-driven and entry animations.
+- **Vanilla JavaScript**: Orchestrates the interaction between components.
+- **CSS3**: Uses modern layout techniques (Flexbox, Grid) and styling features (backdrop-filter).
+- **External Resources**: All libraries and fonts are loaded via free CDNs (cdnjs, Google Fonts).
 
-## Design System
-- **Background**: `#0a0a0f` (Dark)
-- **Primary Color**: `#7c3aed` (Purple)
-- **Secondary Color**: `#06b6d4` (Cyan)
-- **Accent Color**: `#ec4899` (Pink)
-- **Typography**: Space Grotesk (via Google Fonts)
+## Directory Structure
+- `index.html`: Main entry point.
+- `assets/css/`: Modular stylesheets (`main.css`, `animations.css`, `components.css`).
+- `assets/js/`: Logic modules (`scene.js`, `animations.js`, `cursor.js`, `main.js`).
+- `sections/`: HTML partials representing the main site sections (About, Projects, etc.).
 
-## Development Guidelines
-- No npm or build steps are used. All libraries are loaded via CDN in `index.html`.
-- Maintain the modular structure of JS and CSS files.
-- The 3D scene is located in `assets/js/scene.js` and should be optimized for performance.
-- Animations should be smooth and trigger on scroll using GSAP ScrollTrigger.
-- The custom cursor is global and defined in `assets/js/cursor.js`.
+## Development Rules
+- **No Build Tools**: Do not use npm, webpack, or any other build systems.
+- **Performance**: The 3D scene should use an optimized animation loop and proper resizing logic.
+- **Responsive Design**: Ensure the site is fully functional and visually appealing from 320px to 1920px width.
+- **Custom Cursor**: The default cursor is hidden globally; all interactions must be compatible with the custom JS-driven cursor.
 
-## Code Verification
-- Ensure Three.js canvas resizes correctly with the window.
-- Verify that ScrollTrigger markers are removed in production.
-- Check that the glassmorphism effect remains legible on different backgrounds.
+## Design Specs
+- **Color Palette**:
+  - Dark Background: `#0a0a0f`
+  - Purple: `#7c3aed`
+  - Cyan: `#06b6d4`
+  - Pink: `#ec4899`
+- **Glassmorphism**:
+  - Background: `rgba(255, 255, 255, 0.05)`
+  - Blur: `20px`
+  - Border: `1px solid rgba(255, 255, 255, 0.1)`
+
+## Verification
+- Run a local server: `python3 -m http.server 8080 --directory my-3d-website/`
+- Ensure the 3D canvas fills the hero section and responds to mouse movement.
+- Verify that GSAP ScrollTriggers activate correctly as you scroll through sections.
