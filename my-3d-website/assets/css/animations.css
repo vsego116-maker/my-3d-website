@@ -1,6 +1,8 @@
+/* Animations & Keyframes - Future Vision */
+
 @keyframes scrollWheel {
     0% { transform: translateX(-50%) translateY(0); opacity: 1; }
-    100% { transform: translateX(-50%) translateY(15px); opacity: 0; }
+    100% { transform: translateX(-50%) translateY(20px); opacity: 0; }
 }
 
 /* Custom Cursor Styles */
@@ -13,41 +15,63 @@
     top: 0;
     left: 0;
     pointer-events: none;
-    z-index: 9999;
-    transition: transform 0.1s ease-out;
+    z-index: 10000;
+    mix-blend-mode: difference;
+    transition: width 0.3s, height 0.3s, background-color 0.3s, opacity 0.3s;
     opacity: 0;
 }
 
 #cursor-glow {
     width: 200px;
     height: 200px;
-    background: radial-gradient(circle, rgba(6, 182, 212, 0.15) 0%, rgba(6, 182, 212, 0) 70%);
+    background: radial-gradient(circle, rgba(6, 182, 212, 0.2) 0%, rgba(6, 182, 212, 0) 70%);
     border-radius: 50%;
     position: fixed;
     top: 0;
     left: 0;
     pointer-events: none;
-    z-index: 9998;
+    z-index: 9999;
     transform: translate(-50%, -50%);
     box-shadow: 0 0 20px #06b6d4;
     mix-blend-mode: screen;
+    transition: opacity 0.3s;
     opacity: 0;
 }
 
 #custom-cursor.hover {
-    transform: scale(3);
-    mix-blend-mode: difference;
+    width: 80px;
+    height: 80px;
+    background: white;
+    opacity: 0.15;
 }
 
-/* Scroll Animations placeholders */
+/* Text Splitting Styles */
 .reveal-text {
-    overflow: hidden;
+    line-height: 1.2;
 }
 
-/* Initial states for GSAP */
-#about .about-card,
-#projects .project-card,
+.char {
+    display: inline-block;
+    will-change: transform, opacity;
+}
+
+/* Initial States for GSAP ScrollTrigger */
+#about .about-card {
+    opacity: 0;
+    transform: translateY(60px);
+}
+
+#projects .project-card {
+    opacity: 0;
+    transform: scale(0.8);
+}
+
 #contact .contact-container {
     opacity: 0;
-    transform: translateY(40px);
+    transform: translateY(50px);
+}
+
+/* Smooth Scrolling Class */
+.lenis-smooth {
+    scroll-behavior: auto !important;
 }
