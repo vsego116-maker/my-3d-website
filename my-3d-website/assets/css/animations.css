@@ -1,6 +1,6 @@
 @keyframes scrollWheel {
     0% { transform: translateX(-50%) translateY(0); opacity: 1; }
-    100% { transform: translateX(-50%) translateY(15px); opacity: 0; }
+    100% { transform: translateX(-50%) translateY(18px); opacity: 0; }
 }
 
 /* Custom Cursor Styles */
@@ -13,41 +13,83 @@
     top: 0;
     left: 0;
     pointer-events: none;
-    z-index: 9999;
+    z-index: 10000;
     transition: transform 0.1s ease-out;
     opacity: 0;
+    mix-blend-mode: difference;
 }
 
 #cursor-glow {
-    width: 200px;
-    height: 200px;
-    background: radial-gradient(circle, rgba(6, 182, 212, 0.15) 0%, rgba(6, 182, 212, 0) 70%);
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(6, 182, 212, 0.2) 0%, rgba(6, 182, 212, 0) 70%);
     border-radius: 50%;
     position: fixed;
     top: 0;
     left: 0;
     pointer-events: none;
-    z-index: 9998;
+    z-index: 9999;
     transform: translate(-50%, -50%);
-    box-shadow: 0 0 20px #06b6d4;
+    box-shadow: 0 0 30px rgba(6, 182, 212, 0.4);
     mix-blend-mode: screen;
     opacity: 0;
+    transition: opacity 0.5s ease;
 }
 
 #custom-cursor.hover {
-    transform: scale(3);
-    mix-blend-mode: difference;
+    transform: scale(3.5);
 }
 
-/* Scroll Animations placeholders */
-.reveal-text {
-    overflow: hidden;
+/* Text Splitting Styles */
+.char {
+    display: inline-block;
+    will-change: transform, opacity;
 }
 
-/* Initial states for GSAP */
-#about .about-card,
-#projects .project-card,
-#contact .contact-container {
+.word {
+    display: inline-block;
+    white-space: nowrap;
+}
+
+/* Initial states for GSAP ScrollTrigger animations */
+.about-card {
     opacity: 0;
-    transform: translateY(40px);
+    transform: translateY(60px);
+}
+
+.project-card {
+    opacity: 0;
+    transform: scale(0.85);
+}
+
+.contact-container {
+    opacity: 0;
+    transform: translateY(50px);
+}
+
+/* Navigation Reveal */
+.nav-links li {
+    opacity: 0;
+    transform: translateY(-20px);
+}
+
+/* Mobile Menu Placeholder (if needed in main.js) */
+.mobile-menu-btn {
+    display: none;
+    flex-direction: column;
+    gap: 6px;
+    width: 30px;
+}
+
+.mobile-menu-btn span {
+    width: 100%;
+    height: 2px;
+    background: white;
+    transition: var(--transition);
+}
+
+@media (max-width: 768px) {
+    .mobile-menu-btn {
+        display: flex;
+    }
 }
