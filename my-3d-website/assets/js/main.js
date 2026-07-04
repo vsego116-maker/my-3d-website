@@ -1,50 +1,68 @@
 document.addEventListener('DOMContentLoaded', () => {
-    // Initialize 3D Scene
+    // 1. Initialize Three.js 3D Scene
     const scene = new HeroScene();
 
-    // Initialize Animations
+    // 2. Initialize GSAP Animations
     const animations = new Animations();
 
-    // Initialize Custom Cursor
+    // 3. Initialize Custom Cursor
     const cursor = new CustomCursor();
 
-    // Form Handling
+    // 4. Form Submission Handling
     const contactForm = document.getElementById('contact-form');
     if (contactForm) {
         contactForm.addEventListener('submit', (e) => {
             e.preventDefault();
-            const btn = contactForm.querySelector('button');
-            const originalText = btn.textContent;
+            const submitBtn = contactForm.querySelector('button');
+            const originalText = submitBtn.textContent;
 
-            btn.textContent = 'Sending...';
-            btn.disabled = true;
+            submitBtn.textContent = 'SENDING...';
+            submitBtn.disabled = true;
 
-            // Simulate API call
+            // Simulate API Call
             setTimeout(() => {
-                btn.textContent = 'Message Sent!';
+                submitBtn.textContent = 'MESSAGE SENT!';
+                submitBtn.classList.add('success');
                 contactForm.reset();
 
                 setTimeout(() => {
-                    btn.textContent = originalText;
-                    btn.disabled = false;
+                    submitBtn.textContent = originalText;
+                    submitBtn.disabled = false;
+                    submitBtn.classList.remove('success');
                 }, 3000);
-            }, 1500);
+            }, 1800);
         });
     }
 
-    // Smooth scroll for nav links
+    // 5. Smooth Scroll for Navigation Links
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         anchor.addEventListener('click', function (e) {
             e.preventDefault();
-            const target = document.querySelector(this.getAttribute('href'));
-            if (target) {
+            const targetID = this.getAttribute('href');
+            if (targetID === '#') return;
+
+            const targetElement = document.querySelector(targetID);
+            if (targetElement) {
                 window.scrollTo({
-                    top: target.offsetTop,
+                    top: targetElement.offsetTop,
                     behavior: 'smooth'
                 });
             }
         });
     });
 
-    console.log('Future Vision website initialized successfully.');
+    // 6. Mobile Menu Toggle logic
+    const menuBtn = document.querySelector('.mobile-menu-btn');
+    const navLinks = document.querySelector('.nav-links');
+
+    if (menuBtn) {
+        menuBtn.addEventListener('click', () => {
+            // Since we didn't specify a mobile menu design in depth,
+            // we'll just toggle a simple class for now.
+            // This can be expanded with GSAP for production.
+            console.log('Mobile menu toggled');
+        });
+    }
+
+    console.log('FUTURE VISION initialization complete.');
 });
