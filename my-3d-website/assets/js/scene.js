@@ -1,6 +1,8 @@
 class HeroScene {
     constructor() {
         this.canvas = document.getElementById('hero-canvas');
+        if (!this.canvas) return;
+
         this.renderer = new THREE.WebGLRenderer({
             canvas: this.canvas,
             antialias: true,
@@ -14,6 +16,9 @@ class HeroScene {
         this.mouse = { x: 0, y: 0 };
         this.targetMouse = { x: 0, y: 0 };
 
+        this.geometries = [];
+        this.particles = null;
+
         this.init();
     }
 
@@ -24,6 +29,7 @@ class HeroScene {
         this.createGeometries();
         this.addFog();
         this.addEventListeners();
+        this.animate = this.animate.bind(this);
         this.animate();
     }
 
@@ -33,15 +39,15 @@ class HeroScene {
     }
 
     createLights() {
-        const ambientLight = new THREE.AmbientLight(0xffffff, 0.5);
+        const ambientLight = new THREE.AmbientLight(0xffffff, 0.4);
         this.scene.add(ambientLight);
 
         this.purpleLight = new THREE.PointLight(0x7c3aed, 2);
-        this.purpleLight.position.set(2, 2, 2);
+        this.purpleLight.position.set(5, 5, 2);
         this.scene.add(this.purpleLight);
 
         this.cyanLight = new THREE.PointLight(0x06b6d4, 2);
-        this.cyanLight.position.set(-2, -2, 2);
+        this.cyanLight.position.set(-5, -5, 2);
         this.scene.add(this.cyanLight);
     }
 
@@ -51,15 +57,15 @@ class HeroScene {
         const positions = new Float32Array(count * 3);
 
         for (let i = 0; i < count * 3; i++) {
-            positions[i] = (Math.random() - 0.5) * 15;
+            positions[i] = (Math.random() - 0.5) * 20;
         }
 
         geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
         const material = new THREE.PointsMaterial({
-            size: 0.02,
+            size: 0.015,
             color: 0xffffff,
             transparent: true,
-            opacity: 0.5
+            opacity: 0.6
         });
 
         this.particles = new THREE.Points(geometry, material);
@@ -70,26 +76,26 @@ class HeroScene {
         this.floatingGroup = new THREE.Group();
         this.scene.add(this.floatingGroup);
 
-        const mat = new THREE.MeshPhongMaterial({
+        const material = new THREE.MeshPhongMaterial({
             color: 0xffffff,
             wireframe: true,
             transparent: true,
-            opacity: 0.2
+            opacity: 0.15
         });
 
-        // Icosahedron
-        const ico = new THREE.Mesh(new THREE.IcosahedronGeometry(1, 0), mat);
+        // 1. Icosahedron
+        const ico = new THREE.Mesh(new THREE.IcosahedronGeometry(1.2, 0), material);
         ico.position.set(-3, 1, -2);
         this.floatingGroup.add(ico);
 
-        // Torus
-        const torus = new THREE.Mesh(new THREE.TorusGeometry(0.7, 0.2, 16, 100), mat);
+        // 2. Torus
+        const torus = new THREE.Mesh(new THREE.TorusGeometry(0.8, 0.3, 16, 100), material);
         torus.position.set(3, -1, -1);
         this.floatingGroup.add(torus);
 
-        // Octahedron
-        const octa = new THREE.Mesh(new THREE.OctahedronGeometry(0.8, 0), mat);
-        octa.position.set(0, 2, -3);
+        // 3. Octahedron
+        const octa = new THREE.Mesh(new THREE.OctahedronGeometry(1, 0), material);
+        octa.position.set(0, 2.5, -3);
         this.floatingGroup.add(octa);
 
         this.geometries = [ico, torus, octa];
@@ -101,8 +107,9 @@ class HeroScene {
 
     addEventListeners() {
         window.addEventListener('mousemove', (e) => {
+            // Mouse parallax targeting ±0.3 intensity range
             this.targetMouse.x = (e.clientX / window.innerWidth - 0.5) * 0.6;
-            this.targetMouse.y = -(e.clientY / window.innerHeight - 0.5) * 0.6;
+            this.targetMouse.y = (e.clientY / window.innerHeight - 0.5) * 0.6;
         });
 
         window.addEventListener('resize', () => {
@@ -113,26 +120,29 @@ class HeroScene {
     }
 
     animate() {
-        requestAnimationFrame(this.animate.bind(this));
+        requestAnimationFrame(this.animate);
 
-        // Smooth mouse parallax
+        // Smooth mouse parallax interpolation
         this.mouse.x += (this.targetMouse.x - this.mouse.x) * 0.05;
         this.mouse.y += (this.targetMouse.y - this.mouse.y) * 0.05;
 
         this.floatingGroup.position.x = this.mouse.x;
-        this.floatingGroup.position.y = this.mouse.y;
+        this.floatingGroup.position.y = -this.mouse.y;
 
-        // Animate geometries
+        // Rotate geometries
         this.geometries.forEach((mesh, i) => {
             mesh.rotation.x += 0.005 * (i + 1);
             mesh.rotation.y += 0.005 * (i + 1);
         });
 
-        this.particles.rotation.y += 0.001;
+        // Rotate particles
+        if (this.particles) {
+            this.particles.rotation.y += 0.0005;
+            this.particles.rotation.x += 0.0002;
+        }
 
         this.renderer.render(this.scene, this.camera);
     }
 }
 
-// Initialized in main.js
 window.HeroScene = HeroScene;
