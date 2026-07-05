@@ -1,3 +1,4 @@
+/* Glassmorphism Cards */
 .glass-card {
     background: var(--glass-bg);
     backdrop-filter: blur(20px);
@@ -10,7 +11,7 @@
 
 .glass-card:hover {
     border-color: rgba(255, 255, 255, 0.2);
-    transform: translateY(-5px);
+    background: rgba(255, 255, 255, 0.08);
 }
 
 /* Buttons */
@@ -19,48 +20,41 @@
     padding: 14px 32px;
     border-radius: 50px;
     font-weight: 600;
-    transition: var(--transition);
+    text-decoration: none;
     text-transform: uppercase;
     letter-spacing: 1px;
     font-size: 0.9rem;
+    transition: var(--transition);
 }
 
 .btn-primary {
     background: linear-gradient(135deg, var(--purple), var(--cyan));
     color: white;
+    border: none;
 }
 
 .btn-primary:hover {
+    transform: translateY(-3px);
     box-shadow: 0 10px 20px rgba(124, 58, 237, 0.3);
-    transform: scale(1.05);
 }
 
 .btn-secondary {
     background: transparent;
-    border: 1px solid var(--glass-border);
     color: white;
+    border: 1px solid rgba(255, 255, 255, 0.3); /* Higher visibility */
 }
 
 .btn-secondary:hover {
-    background: var(--glass-bg);
+    background: rgba(255, 255, 255, 0.1);
     border-color: white;
-}
-
-.btn-sm {
-    display: inline-block;
-    padding: 8px 20px;
-    background: white;
-    color: var(--bg-color);
-    border-radius: 50px;
-    font-size: 0.8rem;
-    font-weight: 600;
 }
 
 /* Hero Section */
 #hero {
     overflow: hidden;
-    justify-content: center;
     text-align: center;
+    padding: 0;
+    justify-content: center;
 }
 
 #hero-canvas {
@@ -73,17 +67,15 @@
 }
 
 .hero-content h1 {
-    font-size: 5.5rem;
-    font-weight: 800;
-    line-height: 1.1;
-    margin-bottom: 25px;
+    font-size: clamp(3rem, 10vw, 6rem);
+    margin-bottom: 20px;
     letter-spacing: -2px;
 }
 
 .hero-content p {
-    font-size: 1.4rem;
-    color: var(--text-dim);
-    max-width: 700px;
+    font-size: clamp(1rem, 4vw, 1.4rem);
+    color: var(--text-secondary);
+    max-width: 800px;
     margin: 0 auto 40px;
 }
 
@@ -95,30 +87,25 @@
 
 .scroll-indicator {
     position: absolute;
-    bottom: 30px;
+    bottom: 40px;
     left: 50%;
     transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
 }
 
 .mouse {
     width: 26px;
     height: 42px;
-    border: 2px solid var(--text-dim);
+    border: 2px solid var(--text-secondary);
     border-radius: 20px;
     position: relative;
-}
-
-.mouse::after {
-    content: '';
-    width: 4px;
-    height: 8px;
-    background: white;
-    position: absolute;
-    top: 8px;
-    left: 50%;
-    transform: translateX(-50%);
-    border-radius: 2px;
-    animation: scrollWheel 2s infinite;
 }
 
 /* About Grid */
@@ -133,13 +120,24 @@
 }
 
 .card-icon {
-    font-size: 3rem;
-    margin-bottom: 20px;
+    width: 80px;
+    height: 80px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 30px;
+    color: var(--cyan);
 }
 
 .about-card h3 {
     font-size: 1.5rem;
     margin-bottom: 15px;
+}
+
+.about-card p {
+    color: var(--text-secondary);
 }
 
 /* Projects Grid */
@@ -151,15 +149,17 @@
 
 .project-card {
     position: relative;
-    height: 300px;
+    height: 400px;
     border-radius: 20px;
     overflow: hidden;
 }
 
-.project-image {
+.project-img {
     width: 100%;
     height: 100%;
-    transition: transform 0.5s ease;
+    background-size: cover;
+    background-position: center;
+    transition: transform 0.6s ease;
 }
 
 .project-overlay {
@@ -169,83 +169,123 @@
     width: 100%;
     height: 100%;
     background: rgba(10, 10, 15, 0.8);
-    backdrop-filter: blur(5px);
+    backdrop-filter: blur(8px);
     display: flex;
     flex-direction: column;
-    justify-content: center;
-    align-items: center;
+    justify-content: flex-end;
+    padding: 40px;
     opacity: 0;
     transition: var(--transition);
-    padding: 30px;
-    text-align: center;
 }
 
 .project-card:hover .project-overlay {
     opacity: 1;
 }
 
-.project-card:hover .project-image {
+.project-card:hover .project-img {
     transform: scale(1.1);
 }
 
-.project-overlay h3 {
+.project-info h3 {
     font-size: 1.8rem;
-    margin-bottom: 10px;
+    margin-bottom: 5px;
 }
 
-.project-overlay p {
+.project-info p {
+    color: var(--text-secondary);
+    margin-bottom: 15px;
+}
+
+.project-tag {
+    display: inline-block;
+    padding: 4px 12px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 50px;
+    font-size: 0.8rem;
     color: var(--cyan);
-    margin-bottom: 20px;
 }
 
 /* Contact Form */
-.contact-container {
-    max-width: 800px;
+.contact-card {
+    max-width: 900px;
     margin: 0 auto;
 }
 
-#contact-form {
+.contact-form {
+    margin-top: 40px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    margin-bottom: 30px;
+}
+
+.form-group {
     display: flex;
     flex-direction: column;
-    gap: 20px;
+    gap: 10px;
+}
+
+.form-group label {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    font-weight: 500;
 }
 
 .form-group input,
 .form-group textarea {
     width: 100%;
-    padding: 15px 20px;
+    padding: 16px 20px;
     background: rgba(255, 255, 255, 0.03);
     border: 1px solid var(--glass-border);
-    border-radius: 10px;
+    border-radius: 12px;
     color: white;
     font-family: inherit;
     font-size: 1rem;
-    outline: none;
     transition: var(--transition);
 }
 
 .form-group input:focus,
 .form-group textarea:focus {
+    outline: none;
     border-color: var(--cyan);
     background: rgba(255, 255, 255, 0.05);
 }
 
 .form-group textarea {
-    height: 150px;
+    height: 180px;
     resize: none;
 }
 
-/* Responsive adjustments */
+.form-submit {
+    text-align: right;
+    margin-top: 20px;
+}
+
+#submit-btn {
+    min-width: 180px;
+}
+
+/* Responsive */
 @media (max-width: 768px) {
-    .hero-content h1 {
-        font-size: 3.2rem;
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 20px;
     }
 
     .projects-grid {
         grid-template-columns: 1fr;
     }
 
+    .project-card {
+        height: 300px;
+    }
+
     .hero-btns {
         flex-direction: column;
+        align-items: stretch;
+        padding: 0 40px;
     }
 }

@@ -1,50 +1,74 @@
 document.addEventListener('DOMContentLoaded', () => {
-    // Initialize 3D Scene
+    // 1. Initialize 3D Scene
     const scene = new HeroScene();
 
-    // Initialize Animations
-    const animations = new Animations();
-
-    // Initialize Custom Cursor
+    // 2. Initialize Custom Cursor
     const cursor = new CustomCursor();
 
-    // Form Handling
+    // 3. Initialize Animations
+    const animations = new Animations();
+
+    // 4. Mobile Menu Logic
+    const mobileMenuBtn = document.getElementById('mobile-menu');
+    const mobileNav = document.getElementById('mobile-nav');
+    const mobileLinks = document.querySelectorAll('.mobile-nav-links a');
+
+    if (mobileMenuBtn && mobileNav) {
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenuBtn.classList.toggle('active');
+            mobileNav.classList.toggle('active');
+            document.body.style.overflow = mobileNav.classList.contains('active') ? 'hidden' : 'auto';
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenuBtn.classList.remove('active');
+                mobileNav.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            });
+        });
+    }
+
+    // 5. Form Handling
     const contactForm = document.getElementById('contact-form');
     if (contactForm) {
         contactForm.addEventListener('submit', (e) => {
             e.preventDefault();
-            const btn = contactForm.querySelector('button');
+            const btn = document.getElementById('submit-btn');
             const originalText = btn.textContent;
 
-            btn.textContent = 'Sending...';
+            btn.textContent = 'SENDING...';
             btn.disabled = true;
 
-            // Simulate API call
+            // Simulate API interaction
             setTimeout(() => {
-                btn.textContent = 'Message Sent!';
+                btn.textContent = 'MESSAGE SENT!';
                 contactForm.reset();
 
                 setTimeout(() => {
                     btn.textContent = originalText;
                     btn.disabled = false;
                 }, 3000);
-            }, 1500);
+            }, 2000);
         });
     }
 
-    // Smooth scroll for nav links
+    // 6. Smooth Scroll for all links
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         anchor.addEventListener('click', function (e) {
             e.preventDefault();
-            const target = document.querySelector(this.getAttribute('href'));
-            if (target) {
+            const targetId = this.getAttribute('href');
+            if (targetId === '#') return;
+
+            const targetElement = document.querySelector(targetId);
+            if (targetElement) {
                 window.scrollTo({
-                    top: target.offsetTop,
+                    top: targetElement.offsetTop,
                     behavior: 'smooth'
                 });
             }
         });
     });
 
-    console.log('Future Vision website initialized successfully.');
+    console.log('FUTURE VISION: Initialized successfully.');
 });
