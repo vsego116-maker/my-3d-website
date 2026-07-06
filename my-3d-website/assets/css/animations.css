@@ -3,6 +3,10 @@
     100% { transform: translateX(-50%) translateY(15px); opacity: 0; }
 }
 
+.mouse::after {
+    animation: scrollWheel 2s infinite;
+}
+
 /* Custom Cursor Styles */
 #custom-cursor {
     width: 20px;
@@ -14,14 +18,14 @@
     left: 0;
     pointer-events: none;
     z-index: 9999;
-    transition: transform 0.1s ease-out;
     opacity: 0;
+    transition: opacity 0.3s ease, width 0.3s ease, height 0.3s ease, background-color 0.3s ease;
 }
 
 #cursor-glow {
-    width: 200px;
-    height: 200px;
-    background: radial-gradient(circle, rgba(6, 182, 212, 0.15) 0%, rgba(6, 182, 212, 0) 70%);
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(6, 182, 212, 0.2) 0%, rgba(6, 182, 212, 0) 70%);
     border-radius: 50%;
     position: fixed;
     top: 0;
@@ -29,25 +33,77 @@
     pointer-events: none;
     z-index: 9998;
     transform: translate(-50%, -50%);
-    box-shadow: 0 0 20px #06b6d4;
+    box-shadow: 0 0 40px rgba(6, 182, 212, 0.2);
     mix-blend-mode: screen;
     opacity: 0;
+    transition: opacity 0.3s ease;
 }
 
 #custom-cursor.hover {
-    transform: scale(3);
+    width: 60px;
+    height: 60px;
+    background-color: rgba(255, 255, 255, 0.1);
+    border: 1px solid white;
     mix-blend-mode: difference;
 }
 
-/* Scroll Animations placeholders */
+/* Initial states for GSAP ScrollTrigger */
 .reveal-text {
     overflow: hidden;
+    white-space: nowrap;
 }
 
-/* Initial states for GSAP */
+.char {
+    display: inline-block;
+    transform: translateY(100%);
+    /* Support for gradient text on children */
+    -webkit-text-fill-color: inherit;
+    background-clip: inherit;
+}
+
 #about .about-card,
 #projects .project-card,
 #contact .contact-container {
     opacity: 0;
     transform: translateY(40px);
+}
+
+#projects .project-card {
+    transform: scale(0.8);
+}
+
+/* Mobile Menu Overlay */
+.mobile-nav-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--bg-color);
+    z-index: 999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.5s ease;
+}
+
+.mobile-nav-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.mobile-nav-links {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+}
+
+.mobile-nav-links a {
+    font-size: 2rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
 }
