@@ -8,7 +8,7 @@
     --glass-bg: rgba(255, 255, 255, 0.05);
     --glass-border: rgba(255, 255, 255, 0.1);
     --container-width: 1200px;
-    --transition: all 0.3s ease;
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 * {
@@ -27,13 +27,17 @@ body {
     font-family: 'Space Grotesk', sans-serif;
     overflow-x: hidden;
     line-height: 1.6;
-    cursor: none; /* Hide default cursor */
+    cursor: none !important;
 }
 
 a {
     text-decoration: none;
     color: inherit;
-    cursor: none;
+    cursor: none !important;
+}
+
+button, input, textarea {
+    cursor: none !important;
 }
 
 ul {
@@ -43,17 +47,19 @@ ul {
 .container {
     max-width: var(--container-width);
     margin: 0 auto;
-    padding: 0 20px;
+    padding: 0 30px;
 }
 
 section {
-    padding: 100px 0;
+    padding: 120px 0;
     min-height: 100vh;
     display: flex;
     align-items: center;
     position: relative;
+    z-index: 1;
 }
 
+/* Typography */
 .gradient-text {
     background: linear-gradient(135deg, var(--purple), var(--cyan), var(--pink));
     -webkit-background-clip: text;
@@ -63,12 +69,13 @@ section {
 
 .section-header {
     text-align: center;
-    margin-bottom: 60px;
+    margin-bottom: 80px;
 }
 
 .section-header h2 {
-    font-size: 3rem;
+    font-size: clamp(2.5rem, 5vw, 4rem);
     margin-bottom: 20px;
+    font-weight: 700;
 }
 
 .section-header p {
@@ -78,21 +85,21 @@ section {
     margin: 0 auto;
 }
 
-/* Navbar */
+/* Navigation */
 #navbar {
     position: fixed;
     top: 0;
     left: 0;
     width: 100%;
     z-index: 1000;
-    padding: 30px 0;
+    padding: 40px 0;
     transition: var(--transition);
 }
 
 #navbar.scrolled {
-    padding: 15px 0;
+    padding: 20px 0;
     background: rgba(10, 10, 15, 0.8);
-    backdrop-filter: blur(10px);
+    backdrop-filter: blur(20px);
     border-bottom: 1px solid var(--glass-border);
 }
 
@@ -119,46 +126,110 @@ section {
 
 .nav-links a {
     font-weight: 500;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
     transition: var(--transition);
-    position: relative;
 }
 
 .nav-links a:hover {
     color: var(--cyan);
 }
 
+/* Hamburger */
+.hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 6px;
+    z-index: 1100;
+}
+
+.hamburger span {
+    display: block;
+    width: 30px;
+    height: 2px;
+    background: white;
+    transition: var(--transition);
+}
+
+.hamburger.active span:nth-child(1) {
+    transform: translateY(8px) rotate(45deg);
+}
+
+.hamburger.active span:nth-child(2) {
+    opacity: 0;
+}
+
+.hamburger.active span:nth-child(3) {
+    transform: translateY(-8px) rotate(-45deg);
+}
+
+/* Mobile Menu */
+.mobile-menu {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background: var(--bg-color);
+    z-index: 1050;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transform: translateX(100%);
+    transition: transform 0.5s cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+.mobile-menu.active {
+    transform: translateX(0);
+}
+
+.mobile-nav-links {
+    text-align: center;
+}
+
+.mobile-nav-links li {
+    margin-bottom: 30px;
+}
+
+.mobile-nav-links a {
+    font-size: 2rem;
+    font-weight: 700;
+}
+
 /* Footer */
 footer {
-    padding: 60px 0;
+    padding: 80px 0;
     border-top: 1px solid var(--glass-border);
+    background: rgba(10, 10, 15, 0.5);
 }
 
 .footer-content {
     display: flex;
-    flex-direction: column;
+    justify-content: space-between;
     align-items: center;
-    gap: 30px;
+    flex-wrap: wrap;
+    gap: 40px;
 }
 
-.social-links {
+.footer-left p {
+    color: var(--text-dim);
+    margin-top: 10px;
+}
+
+.socials {
     display: flex;
     gap: 20px;
+    margin-bottom: 20px;
 }
 
-.social-links a {
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    border: 1px solid var(--glass-border);
-    display: flex;
-    align-items: center;
-    justify-content: center;
+.socials a {
+    color: var(--text-dim);
     transition: var(--transition);
 }
 
-.social-links a:hover {
-    background: var(--purple);
-    border-color: var(--purple);
+.socials a:hover {
+    color: white;
 }
 
 .copyright {
@@ -166,12 +237,24 @@ footer {
     font-size: 0.9rem;
 }
 
-@media (max-width: 768px) {
+/* Media Queries */
+@media (max-width: 992px) {
     .nav-links {
         display: none;
     }
 
-    .section-header h2 {
-        font-size: 2.2rem;
+    .hamburger {
+        display: flex;
+    }
+}
+
+@media (max-width: 768px) {
+    section {
+        padding: 80px 0;
+    }
+
+    .footer-content {
+        flex-direction: column;
+        text-align: center;
     }
 }
