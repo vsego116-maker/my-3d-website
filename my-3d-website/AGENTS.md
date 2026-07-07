@@ -1,29 +1,28 @@
-# Agent Instructions for My 3D Website
+# Future Vision - 3D Portfolio Website
 
 ## Project Overview
-This is a modern, 3D-heavy portfolio website built using Three.js, GSAP, and plain HTML/CSS. It follows a dark-themed glassmorphism aesthetic.
+This project is a high-performance, immersive 3D portfolio website. It features a Three.js background, GSAP-powered scroll animations, and a modern glassmorphism design system.
 
-## Tech Stack
-- **Three.js (r128)**: Powering the background 3D scene in the hero section.
-- **GSAP & ScrollTrigger**: Handling all scroll-based and entry animations.
-- **Vanilla JS**: Coordinating the components without build tools.
-- **CSS3**: Using modern features like `backdrop-filter` and CSS variables.
+## Technical Specifications
+- **Three.js (r128)**: Used for the WebGL hero background, featuring a particle system and floating geometries.
+- **GSAP (3.9.1)**: Handles all animations, including character-level text reveals and scroll-triggered transitions.
+- **Vanilla JavaScript**: Modular architecture with specialized files for scene logic, animations, and cursor behavior.
+- **CSS3**: Implements a dark theme (#0a0a0f) with glassmorphism effects and responsive grids.
 
-## Design System
-- **Background**: `#0a0a0f` (Dark)
-- **Primary Color**: `#7c3aed` (Purple)
-- **Secondary Color**: `#06b6d4` (Cyan)
-- **Accent Color**: `#ec4899` (Pink)
-- **Typography**: Space Grotesk (via Google Fonts)
+## Folder Structure
+- `index.html`: Main entry point.
+- `assets/css/`: Modular stylesheets.
+- `assets/js/`: Modular JavaScript logic.
+- `sections/`: HTML partials for reference.
 
-## Development Guidelines
-- No npm or build steps are used. All libraries are loaded via CDN in `index.html`.
-- Maintain the modular structure of JS and CSS files.
-- The 3D scene is located in `assets/js/scene.js` and should be optimized for performance.
-- Animations should be smooth and trigger on scroll using GSAP ScrollTrigger.
-- The custom cursor is global and defined in `assets/js/cursor.js`.
+## Design Rules
+- **Colors**: Purple (#7c3aed), Cyan (#06b6d4), Pink (#ec4899).
+- **Glassmorphism**: 20px blur, 0.05 opacity background, 0.1 opacity border.
+- **Typography**: Space Grotesk via Google Fonts.
+- **Cursor**: Custom circle with smoothing and glow effects.
 
-## Code Verification
-- Ensure Three.js canvas resizes correctly with the window.
-- Verify that ScrollTrigger markers are removed in production.
-- Check that the glassmorphism effect remains legible on different backgrounds.
+## Development Notes
+- No build tools or npm dependencies are required.
+- All libraries are loaded via CDN.
+- Three.js renderer is optimized for high DPI displays.
+- Responsive from 320px to 1920px.

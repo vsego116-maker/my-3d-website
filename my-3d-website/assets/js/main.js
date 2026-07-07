@@ -1,50 +1,72 @@
 document.addEventListener('DOMContentLoaded', () => {
-    // Initialize 3D Scene
+    // 1. Initialize 3D Scene
     const scene = new HeroScene();
 
-    // Initialize Animations
+    // 2. Initialize Animations
     const animations = new Animations();
 
-    // Initialize Custom Cursor
+    // 3. Initialize Custom Cursor
     const cursor = new CustomCursor();
 
-    // Form Handling
+    // 4. Mobile Menu Toggle
+    const hamburger = document.querySelector('.hamburger');
+    const mobileMenu = document.querySelector('.mobile-menu');
+    const mobileLinks = document.querySelectorAll('.mobile-nav-links a');
+
+    const toggleMenu = () => {
+        hamburger.classList.toggle('active');
+        mobileMenu.classList.toggle('active');
+        document.body.style.overflow = mobileMenu.classList.contains('active') ? 'hidden' : 'auto';
+    };
+
+    hamburger.addEventListener('click', toggleMenu);
+
+    mobileLinks.forEach(link => {
+        link.addEventListener('click', () => {
+            if (mobileMenu.classList.contains('active')) toggleMenu();
+        });
+    });
+
+    // 5. Contact Form Simulation
     const contactForm = document.getElementById('contact-form');
     if (contactForm) {
         contactForm.addEventListener('submit', (e) => {
             e.preventDefault();
-            const btn = contactForm.querySelector('button');
-            const originalText = btn.textContent;
+            const submitBtn = contactForm.querySelector('button[type="submit"]');
+            const originalText = submitBtn.innerText;
 
-            btn.textContent = 'Sending...';
-            btn.disabled = true;
+            submitBtn.innerText = 'SENDING...';
+            submitBtn.disabled = true;
 
-            // Simulate API call
+            // Simulate API delay
             setTimeout(() => {
-                btn.textContent = 'Message Sent!';
+                submitBtn.innerText = 'MESSAGE SENT!';
                 contactForm.reset();
 
                 setTimeout(() => {
-                    btn.textContent = originalText;
-                    btn.disabled = false;
+                    submitBtn.innerText = originalText;
+                    submitBtn.disabled = false;
                 }, 3000);
             }, 1500);
         });
     }
 
-    // Smooth scroll for nav links
+    // 6. Smooth Scroll for all anchors
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         anchor.addEventListener('click', function (e) {
             e.preventDefault();
-            const target = document.querySelector(this.getAttribute('href'));
-            if (target) {
+            const targetId = this.getAttribute('href');
+            if (targetId === '#') return;
+
+            const targetEl = document.querySelector(targetId);
+            if (targetEl) {
                 window.scrollTo({
-                    top: target.offsetTop,
+                    top: targetEl.offsetTop,
                     behavior: 'smooth'
                 });
             }
         });
     });
 
-    console.log('Future Vision website initialized successfully.');
+    console.log('🚀 Future Vision initialized successfully.');
 });
