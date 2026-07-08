@@ -1,29 +1,28 @@
-# Agent Instructions for My 3D Website
+# Future Vision Platform
 
-## Project Overview
-This is a modern, 3D-heavy portfolio website built using Three.js, GSAP, and plain HTML/CSS. It follows a dark-themed glassmorphism aesthetic.
+A modern, high-performance 3D portfolio website built with vanilla technologies and cutting-edge libraries.
 
-## Tech Stack
-- **Three.js (r128)**: Powering the background 3D scene in the hero section.
-- **GSAP & ScrollTrigger**: Handling all scroll-based and entry animations.
-- **Vanilla JS**: Coordinating the components without build tools.
-- **CSS3**: Using modern features like `backdrop-filter` and CSS variables.
+## 🚀 Technology Stack
+- **Three.js (r128)**: Powering the interactive WebGL background.
+- **GSAP + ScrollTrigger**: Delivering smooth, scroll-based animations and text reveals.
+- **Vanilla JavaScript**: Lightweight coordination without the overhead of build tools.
+- **Modern CSS**: Utilizing CSS variables, glassmorphism, and responsive grid layouts.
 
-## Design System
-- **Background**: `#0a0a0f` (Dark)
-- **Primary Color**: `#7c3aed` (Purple)
-- **Secondary Color**: `#06b6d4` (Cyan)
-- **Accent Color**: `#ec4899` (Pink)
-- **Typography**: Space Grotesk (via Google Fonts)
+## ✨ Core Features
+- **Immersive 3D Scene**: Features a dynamic particle system and floating geometric shapes with mouse-parallax interaction.
+- **Advanced Animations**: Staggered character reveals and smooth entry transitions for all major sections.
+- **Glassmorphism UI**: High-end aesthetic using backdrop-filters and semi-transparent layers.
+- **Custom Interaction**: A custom JavaScript-driven cursor with smooth-follow logic and interactive glow effects.
+- **Responsive Design**: Fluid layout from mobile up to ultra-wide displays.
 
-## Development Guidelines
-- No npm or build steps are used. All libraries are loaded via CDN in `index.html`.
-- Maintain the modular structure of JS and CSS files.
-- The 3D scene is located in `assets/js/scene.js` and should be optimized for performance.
-- Animations should be smooth and trigger on scroll using GSAP ScrollTrigger.
-- The custom cursor is global and defined in `assets/js/cursor.js`.
+## 📁 Directory Structure
+- `index.html`: Main entry point and layout definition.
+- `assets/css/`: Modular stylesheets (main, components, animations).
+- `assets/js/`: Component-specific logic (scene, animations, cursor, main).
+- `sections/`: Reusable HTML partials for each site segment.
 
-## Code Verification
-- Ensure Three.js canvas resizes correctly with the window.
-- Verify that ScrollTrigger markers are removed in production.
-- Check that the glassmorphism effect remains legible on different backgrounds.
+## 🛠 Development Guidelines
+- Always load libraries via the provided CDN links in `index.html`.
+- Maintain the separation of concerns between logic files.
+- Ensure the custom cursor remains high-visibility across all sections.
+- Test 3D performance across different viewport sizes.
